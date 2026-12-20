@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <symbol id="github" viewBox="0 0 24 24">
+    <path d="M12 .5a11.8 11.8 0 0 0-3.73 23c.6.1.82-.26.82-.57v-2.21c-3.34.72-4-1.42-4-1.42-.55-1.38-1.34-1.75-1.34-1.75-1.09-.74.08-.72.08-.72 1.21.08 1.84 1.23 1.84 1.23 1.07 1.83 2.81 1.3 3.5.99.1-.78.42-1.3.76-1.6-2.66-.3-5.46-1.32-5.46-5.87 0-1.3.47-2.36 1.23-3.19-.12-.3-.53-1.51.12-3.15 0 0 1-.32 3.3 1.22a11.5 11.5 0 0 1 6 0c2.29-1.54 3.29-1.22 3.29-1.22.65 1.64.24 2.85.12 3.15a4.58 4.58 0 0 1 1.23 3.19c0 4.56-2.8 5.56-5.48 5.86.44.37.82 1.08.82 2.2v3.3c0 .32.22.69.83.57A11.8 11.8 0 0 0 12 .5Z"/>
+  </symbol>
+  <symbol id="itch" viewBox="0 0 24 24">
+    <path d="M3.3 1.7C5.8 1.3 18.2 1.3 20.7 1.7L24 6.3a2.4 2.4 0 0 1-4.8.2 2.4 2.4 0 0 1-4.8 0 2.4 2.4 0 0 1-4.8 0 2.4 2.4 0 0 1-4.8 0A2.4 2.4 0 0 1 0 6.3Z"/>
+    <path fill-rule="evenodd" d="M1.9 9.5a3.3 3.3 0 0 0 2.9-.94 3.4 3.4 0 0 0 4.8 0 3.4 3.4 0 0 0 4.8 0 3.4 3.4 0 0 0 4.8 0 3.3 3.3 0 0 0 2.9.94l-.43 10.77q-.1 1.85-2.1 2.04c-4.5.4-10.65.4-15.15 0q-2-.19-2.1-2.04Zm5.42 2.1q-2.1 2.9-2.1 6.4c0 1.9 1.9 1.82 3.28.18l.78-1.02q2.72.32 5.44 0l.78 1.02c1.38 1.64 3.28 1.72 3.28-.18q0-3.5-2.1-6.4l-2.3-.26-.88.9h-3l-.88-.9ZM12 13l-2.1 2.16h1.24v1.07h1.72v-1.07h1.24Z"/>
+  </symbol>
+  <symbol id="itch-pixel" viewBox="0 0 24 24" shape-rendering="crispEdges">
+    <path d="M3 2h18v2h1v2h2v3h-1v1h-3V9h-1V8h-1v2h-4V9h-1V8h-2v1h-1v1H6V8H5v1H4v1H1V9H0V6h2V4h1z"/>
+    <path fill-rule="evenodd" d="M2 12h3v-1h1v1h5v-1h2v1h5v-1h1v1h3v9h-1v1H3v-1H2zm6 2v1H7v2H6v3h2v-1h2v-2h4v2h2v1h2v-3h-1v-2h-1v-1z"/>
+  </symbol>
+  <symbol id="play" viewBox="0 0 16 16">
+    <path d="M2 1h3v2h3v2h3v2h3v2h-3v2H8v2H5v2H2z"/>
+  </symbol>
+  <symbol id="down" viewBox="0 0 16 16">
+    <path d="M7 1h2v10h2V9h2V7h2v3h-2v2h-2v2H9v2H7v-2H5v-2H3v-2H1V7h2v2h2v2h2z"/>
+  </symbol>
+  <symbol id="external" viewBox="0 0 16 16">
+    <path d="M4 1h11v11h-2V5h-2v2H9v2H7v2H5v2H3v2H1v-3h2v-2h2V8h2V6h2V4h2V3H4z"/>
+  </symbol>
+  <symbol id="gamepad" viewBox="0 0 24 18">
+    <path fill-rule="evenodd" d="M4 1h5v1h6V1h5v1h2v2h1v4h1v8h-1v1h-4v-1h-1v-2h-2v-1H8v1H6v2H5v1H1v-1H0V8h1V4h1V2h2zM5 5v2H3v2h2v2h2V9h2V7H7V5zm13 0v2h2V5zm-3 3v2h2V8z"/>
+  </symbol>
+  <symbol id="touch" viewBox="0 0 22 22">
+    <path d="M4 3h2V1h6v2h2v5h-2V4h-1V3H7v1H6v4H4z"/>
+    <path d="M8 5h2v6h2V9h2v2h2v-1h2v2h2v6h-2v3H9v-2H7v-2H5v-2H3v-2h3v1h2z"/>
+  </symbol>
+  <symbol id="flask" viewBox="0 0 20 20">
+    <path fill-rule="evenodd" d="M6 0h8v2h-1v6h1v2h2v2h1v2h2v5h-2v1H3v-1H1v-5h2v-2h1v-2h2V8h1V2H6zm3 2v7H8v2H6v2H5v1h3v-1h3v-1h3v-1h-2V9h-1V2zM5 16v2h2v-2zm7-2v2h2v-2zM1 4h3v3H1zm15-2h2v2h-2zm1 5h2v2h-2z"/>
+  </symbol>
+  <symbol id="heart" viewBox="0 0 16 14">
+    <path d="M2 0h4v1h1v1h2V1h1V0h4v2h2v5h-2v2h-2v2h-2v2H9v1H7v-1H6v-2H4V9H2V7H0V2h2z"/>
+  </symbol>
+  <symbol id="back" viewBox="0 0 16 16">
+    <path d="M7 2h2v2H7v2H5v1h10v2H5v1h2v2h2v2H7v-2H5v-2H3V9H1V7h2V6h2V4h2z"/>
+  </symbol>
+  <symbol id="pause" viewBox="0 0 16 16"><path d="M3 2h4v12H3zm6 0h4v12H9z"/></symbol>
+  <symbol id="save" viewBox="0 0 16 16">
+    <path fill-rule="evenodd" d="M1 1h11v1h1v1h1v1h1v11H1zm3 1v5h7V2H9v4H7V2zm0 7v5h8V9zm1 1h6v1H5zm0 2h6v1H5z"/>
+  </symbol>
+  <symbol id="more" viewBox="0 0 16 16">
+    <path d="M1 6h4v4H1zm5 0h4v4H6zm5 0h4v4h-4z"/>
+  </symbol>
+  <symbol id="switch-color" viewBox="0 0 20 20">
+    <path fill-rule="evenodd" d="M3 0h14v1h1v17h-2v1h-3v1H7v-1H4v-1H2V1h1zM4 2v8h12V2zM6 11v2H4v1h2v2h1v-2h2v-1H7v-2zm8 1v2h2v-2zm-3 2v2h2v-2zm-3 3v1h2v-1zm3 0v1h2v-1z"/>
+    <path fill="#ff6372" d="M5 3h3v6H5z"/><path fill="#8fe96b" d="M8 3h4v6H8z"/><path fill="#62adff" d="M12 3h3v6h-3z"/>
+  </symbol>
+  <symbol id="switch-classic" viewBox="0 0 20 20">
+    <path fill-rule="evenodd" d="M3 0h14v1h1v16h-1v1h-1v1h-2v1H2V1h1zM4 2v8h12V2zM6 11v2H4v1h2v2h1v-2h2v-1H7v-2zm8 1v2h2v-2zm-3 2v2h2v-2zm-3 3v1h2v-1zm3 0v1h2v-1z"/>
+    <path fill="#c1cf6f" d="M6 3h8v6H6z"/><path fill="#8ea14e" d="M10 3h4v6h-4z"/>
+  </symbol>
+  <symbol id="rotate" viewBox="0 0 24 24">
+    <path fill-rule="evenodd" d="M7 4h10v16H7zM9 6h6v10H9zm2 11h2v1h-2z"/>
+    <path d="M13 0h5v2h3v2h2v5h1v2h-2v2h-2v-2h-2V9h2V5h-2V3h-5zM11 24H6v-2H3v-2H1v-5H0v-2h2v-2h2v2h2v2H4v4h2v2h5z"/>
+  </symbol>
+  <symbol id="device" viewBox="0 0 24 20">
+    <path fill-rule="evenodd" d="M3 1h18v2h2v14h-2v2H3v-2H1V3h2zM3 4v12h18V4zM7 6h10v8H7z"/>
+  </symbol>
+  <symbol id="display" viewBox="0 0 20 18">
+    <path fill-rule="evenodd" d="M1 0h18v1h1v12h-1v1h-7v2h4v2H4v-2h4v-2H1v-1H0V1h1zM2 2v10h16V2z"/>
+  </symbol>
+  <symbol id="picture" viewBox="0 0 20 20">
+    <path d="M1 4h3V2h3v2h12v2H7v2H4V6H1zm0 5h12V7h3v2h3v2h-3v2h-3v-2H1zm0 5h6v-2h3v2h9v2h-9v2H7v-2H1z"/>
+  </symbol>
+  <symbol id="integer-scaling" viewBox="0 0 21 21">
+    <path d="M1 1h5v5H1zm7 0h5v5H8zm7 0h5v5h-5zM1 8h5v5H1zm7 0h5v5H8zm7 0h5v5h-5zM1 15h5v5H1zm7 0h5v5H8zm7 0h5v5h-5z"/>
+  </symbol>
+  <symbol id="lcd-shader" viewBox="0 0 20 20">
+    <path fill-rule="evenodd" d="M2 2h16v1h2v14h-2v1H2v-1H0V3h2zM2 4v12h16V4z"/>
+    <path d="M4 6h12v2H4zm0 3h12v2H4zm0 3h12v2H4z"/>
+  </symbol>
+  <symbol id="info" viewBox="0 0 20 20">
+    <path fill-rule="evenodd" d="M6 0h8v2h3v2h2v3h1v6h-1v3h-2v2h-3v2H6v-2H3v-2H1v-3H0V7h1V4h2V2h3zM6 2v2H4v2H2v8h2v2h2v2h8v-2h2v-2h2V6h-2V4h-2V2z"/>
+    <path d="M9 5h2v2H9zm-2 4h4v4h2v2H7v-2h2v-2H7z"/>
+  </symbol>
+  <symbol id="sound-low" viewBox="0 0 16 16">
+    <path d="M1 6h3V4h2V2h2v12H6v-2H4v-2H1zm9 1h2v2h-2z"/>
+  </symbol>
+  <symbol id="sound-medium" viewBox="0 0 16 16">
+    <path d="M1 6h3V4h2V2h2v12H6v-2H4v-2H1zm9-1h2v6h-2z"/>
+  </symbol>
+  <symbol id="sound" viewBox="0 0 16 16">
+    <path d="M1 6h3V4h2V2h2v12H6v-2H4v-2H1zm9-1h2v6h-2zm2-3h2v2h-2zm2 2h2v8h-2zm-2 8h2v2h-2z"/>
+  </symbol>
+  <symbol id="mute" viewBox="0 0 16 16">
+    <path d="M1 6h3V4h2V2h2v12H6v-2H4v-2H1zm9-1h2v2h-2zm4 0h2v2h-2zm-2 2h2v2h-2zm-2 2h2v2h-2zm4 0h2v2h-2z"/>
+  </symbol>
+  <symbol id="restart" viewBox="0 0 16 16"><path d="M1 1h2v2h2V2h2V1h5v2h2v2h1v7h-2v2h-2v1H5v-2H3v-2H2V9h3v2h2v1h4v-1h1V6h-1V4H7v1H5v1h2v2H1z"/></symbol>
+  <symbol id="download" viewBox="0 0 16 16"><path d="M7 1h2v6h2V5h2v3h-2v2H9v2H7v-2H5V8H3V5h2v2h2zM1 11h2v2h10v-2h2v4H1z"/></symbol>
+</svg>

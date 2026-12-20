@@ -1,0 +1,806 @@
+/* Front-view references
+   https://commons.wikimedia.org/wiki/File:DMG-01.jpg
+   https://commons.wikimedia.org/wiki/File:Game-Boy-Color-Purple.jpg
+   Keep the case, lens, switch travel and labels in the same
+   coordinate system. One em on the housing is one unit of the drawing. */
+.play-space, .handheld {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+}
+.play-space { container: stage / size; overflow: clip; }
+.handheld {
+  padding-top: var(--toolbar-space);
+  --w: 100;
+  --h: 171;
+  --screen: 55;
+}
+[data-device="color"] .handheld { --screen: 57.8; }
+.handheld[data-layout="landscape"] {
+  --w: 198;
+  --h: 112;
+  --screen: 100;
+}
+.housing {
+  --unit: calc(var(--scaled-width) / var(--screen));
+  --plastic: #d6d2c9;
+  --sidewall: #857f7b;
+  --seam: #4a4544;
+  --silk: #292870;
+  --socket: #19161d;
+  --lip: inset .16em .4em .45em #090812aa, -.08em -.32em .45em #2e2422a6, .16em .4em .35em #fffb;
+  position: relative;
+  font-size: var(--unit);
+  width: calc(var(--w) * 1em);
+  height: calc(var(--h) * 1em);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  touch-action: none;
+  image-rendering: auto;
+  border-radius: 4.5em 4.5em 3.3em 3.3em;
+  border-bottom-right-radius: 24em;
+  background:
+    url(grain.svg),
+    linear-gradient(90deg, #0002, transparent 2.8% 95%, #16112a14 99%, #0002),
+    radial-gradient(ellipse at 32% -12%, #fffffaa6, transparent 62%),
+    radial-gradient(ellipse at 100% 100%, #31263431, transparent 56%),
+    var(--plastic);
+  box-shadow:
+    inset .12em .22em .28em #fffe, inset .55em .9em 1em #fff7,
+    inset -.15em -.35em .4em #08031555, inset -.8em -1em 1.2em #12092440,
+    0 .4em var(--sidewall), 0 .6em var(--seam), 0 1.06em var(--sidewall),
+    0 1.32em .15em var(--seam), 0 1.8em 1.4em #030211ab, 1em 5em 10em #050211cf;
+}
+[data-device="color"] .housing {
+  --plastic: var(--shell,#6441a0);
+  --sidewall: color-mix(in srgb,var(--plastic) 62%,#070427);
+  --seam: color-mix(in srgb,var(--plastic) 30%,#05041d);
+  --lip: inset .16em .4em .45em #050312bd, -.08em -.28em .4em #0b03289c, .12em .36em .32em #e1fbff7a;
+  border-radius: 4.8em 4.8em 50% 50% / 4.8em 4.8em 10em 10em;
+  background:
+    url(grain.svg),
+    linear-gradient(90deg,#08031e30,transparent 1.6%,#fff1 2.8%,transparent 6% 94%,#0a032521 99%),
+    radial-gradient(ellipse at 20% 4%,#e0f6ff33,transparent 60%),
+    radial-gradient(ellipse at 90% 117%,#10052d55,transparent 63%),
+    var(--plastic);
+  box-shadow:
+    inset .2em .25em .34em #ffffff8a, inset .65em .8em 1.05em #e2fbff47,
+    inset -.2em -.26em .32em #12072d69, inset -.6em -1.05em 1.3em #0c03164f,
+    0 .35em var(--sidewall), 0 .54em var(--seam), 0 .85em var(--sidewall),
+    0 1.1em .14em var(--seam), 0 1.8em 1.5em #030211ab, 1em 5em 10em #050211cf;
+}
+/* Knurled wheels just proud of the two halves of the case. */
+.housing::before, .housing::after {
+  content: "";
+  position: absolute;
+  width: .56em;
+  height: 16em;
+  top: 21%;
+  left: -.42em;
+  border-radius: 80% 0 0 80%;
+  background: repeating-linear-gradient(#353039 0 .36em,#827c82 .38em .6em,#191721 .7em 1em);
+  box-shadow: inset -.2em 0 .2em #121018ab;
+}
+.housing::after { left: auto; right: -.42em; top: 33%; transform: scaleX(-1); }
+[data-device="color"] .housing::after { top: 9%; height: 9em; }
+.crown, .device-brand, .speaker, .lens-mark, .stripe, .power {
+  position: absolute;
+  pointer-events: none;
+}
+.crown {
+  inset: 0 0 auto;
+  height: 9.7em;
+  border-radius: 4.5em 4.5em .4em .4em;
+  background:
+    linear-gradient(90deg,transparent 6%,#948e8b 6.6%,#797370 7%,#fff9 7.7%,transparent 8% 91.8%,#a09996 92.4%,#807b78 92.8%,#fff9 93.5%,transparent 94%),
+    url(grain.svg),linear-gradient(#fff4,#fff8 18%,#fff3 40%,#4739331c 95%);
+  box-shadow: inset 0 -.22em .36em #4b3b3461, 0 .18em .15em #4d433caf, 0 .56em .36em #fffc;
+}
+.crown::before {
+  content: "";
+  position: absolute;
+  top: -.94em;
+  left: 15em;
+  width: 6.4em;
+  height: 1.35em;
+  border-radius: .7em .7em 0 0;
+  background: repeating-linear-gradient(90deg,#615a57,#a29d97 .74em,#4e4745 .96em);
+  box-shadow: inset 0 -.66em .46em #23202da6;
+}
+.crown::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 14.6em;
+  width: 7.3em;
+  height: 2.9em;
+  border-radius: 0 0 .4em .4em;
+  background: repeating-linear-gradient(90deg,transparent 0 .6em,#55484247 .98em,#fffb 1.4em,transparent 1.74em);
+}
+.crown span {
+  position: absolute;
+  top: 27%;
+  left: 11%;
+  padding: .23em .54em;
+  font: bold 2.5em/1.1 Arial,sans-serif;
+  letter-spacing: -.025em;
+  color: #e4ded5;
+  text-shadow: -.06em -.09em .1em #978f87,.04em .07em .09em #fff;
+  border-radius: 1em;
+  box-shadow: inset .12em .14em .25em #66594d94,0 .12em .18em #fffb;
+}
+[data-device="color"] .crown {
+  top: -.18em;
+  left: 13em;
+  width: 17em;
+  height: .7em;
+  border-radius: .25em;
+  background: linear-gradient(#1b1122,#4e202a 44%,#2c1636);
+  box-shadow: 0 .12em .2em #ffffff7a;
+}
+[data-device="color"] .crown span,
+[data-device="color"] .crown::before,
+[data-device="color"] .crown::after { display: none; }
+
+/* Smoked acrylic over the live LCD. The curved lens edge and the screen
+   opening are separate so the canvas always keeps its native 10:9 ratio. */
+.bezel {
+  --gap: 8.3em;
+  position: absolute;
+  inset: 14.6em 6.8em auto;
+  height: 66.2em;
+  border-radius: 3.4em 3.4em 14.4em 3.4em;
+  background: linear-gradient(145deg,#777582,#63616f 43%,#565361);
+  box-shadow:
+    0 -.3em .32em #332f32b5, 0 .3em .26em #fffb, 0 0 .12em .23em #5a5558,
+    inset 0 .2em .25em #fffc, inset 0 0 0 .34em #46414b,
+    inset -.22em -.28em .46em #9795a7;
+}
+[data-device="color"] .bezel {
+  --gap: 8.6em;
+  inset: 8.6em 6.1em auto;
+  height: 78em;
+  border-radius: 3em 3em 48% 48% / 3em 3em 5.3em 5.3em;
+  background: linear-gradient(158deg,#202026,#09090e 67%,#16161e);
+  box-shadow:
+    0 -.32em .38em #07051c9e, 0 .48em .46em #e4faff73,
+    0 .2em .1em .42em var(--sidewall), 0 .24em .2em .77em #09082152,
+    inset 0 .18em .22em #fffa, inset 0 0 0 .36em #030308,
+    inset -.18em -.34em .46em #88899b;
+}
+.bezel::before {
+  content: "";
+  position: absolute;
+  inset: .28em;
+  border-radius: inherit;
+  background:
+    linear-gradient(114deg, #ffffff08 2%,#ffffff0d 17%,#ffffff04 17.4% 22%,#ffffff0c 22.3%,transparent 37%),
+    radial-gradient(ellipse at 58% -15%,#ffffff0d, transparent 60%);
+  pointer-events: none;
+}
+.lcd {
+  position: absolute;
+  inset: var(--gap) 0 auto;
+  width: var(--scaled-width);
+  height: var(--scaled-height);
+  margin-inline: auto;
+  background: #939c51;
+  box-shadow: 0 0 0 .28em #121118,0 .22em .18em .28em #fff4,0 -.2em .22em .3em #07071166;
+  outline: none;
+  cursor: crosshair;
+  image-rendering: crisp-edges;
+  image-rendering: pixelated;
+}
+[data-device="color"] .lcd { background: #242328; }
+.lcd canvas { display: block; position: absolute; inset: 0; width: 100%; height: 100%; }
+.lcd.starting canvas { visibility: hidden; }
+.lcd.unfiltered::after { display: none; }
+.lcd::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  box-shadow: inset 0 0 2px 1px #17152283, inset .7em 1.15em 1.45em #11101659;
+  background: linear-gradient(114deg,#ffffff0e,transparent 25% 60%,#fff04b03);
+}
+.stripe {
+  inset: 0 4.5% auto;
+  display: flex;
+  align-items: center;
+  gap: .75em;
+  height: 3.6em;
+  color: #dedce0;
+  font: 500 2.27em/1 Arial,sans-serif;
+  letter-spacing: .062em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.stripe::before, .stripe::after {
+  content: "";
+  flex: 2.4;
+  height: .46em;
+  border-top: solid .28em #86274f;
+  border-bottom: solid .28em #201e58;
+}
+.stripe::after { flex: 1; }
+.power {
+  top: 36.3%;
+  left: 4%;
+  color: #dddbe0;
+  font: 2.17em/1 Arial,sans-serif;
+  letter-spacing: .035em;
+}
+.power::before, .power::after { display: block; }
+.power::before {
+  content: "";
+  width: 2.76em;
+  height: 2.76em;
+  font-size: var(--unit);
+  margin: 0 auto 3.2em;
+  border-radius: 50%;
+  background: radial-gradient(circle at 42% 34%,#fffcdd 3%,#ff953c 18%,#ff2515 42%,#9f0414 65%,#4a050f 73%);
+  box-shadow: 0 0 0 .16em #28151f,0 0 1.6em #ff4124,0 0 4em #ff351382;
+}
+.power::after { content: "BATTERY"; }
+[data-device="color"] .stripe { display: none; }
+[data-device="color"] .power {
+  top: 29.5%;
+  left: 3%;
+  color: #bfbfc4;
+  font-size: 2.28em;
+  background:
+    radial-gradient(circle at 0 50%,transparent 51%,#bdbbc1 54% 66%,transparent 69%) 44% 0 / 19% 46%,
+    radial-gradient(circle at 0 50%,transparent 51%,#bdbbc1 54% 66%,transparent 69%) 71% 0 / 19% 46%,
+    radial-gradient(circle at 0 50%,transparent 51%,#bdbbc1 54% 66%,transparent 69%) 98% 0 / 19% 46%;
+  background-repeat: no-repeat;
+}
+[data-device="color"] .power::before { margin: 0 0 1.76em; }
+[data-device="color"] .power::after { content: "POWER"; }
+[data-device="color"] .lens-mark {
+  inset: auto 0 7.4%;
+  margin: auto;
+  height: 5.65em;
+  width: 49em;
+  background: url(color-mark.svg) center/contain no-repeat;
+}
+.device-brand {
+  top: 49%;
+  left: 6.4%;
+  font: 900 4.75em/1 Arial,sans-serif;
+  color: var(--silk);
+  letter-spacing: -.065em;
+  transform: scaleX(1.11);
+  transform-origin: left center;
+}
+[data-device="classic"] .device-brand::after {
+  content: "GAME BOY™";
+  font: italic 700 1.48em/1 Arial,sans-serif;
+  letter-spacing: -.07em;
+  position: absolute;
+  bottom: -.035em;
+  left: 105%;
+  white-space: nowrap;
+  transform: scaleX(.73);
+  transform-origin: left center;
+}
+[data-device="color"] .device-brand {
+  top: 54.6%;
+  left: 50%;
+  padding: 0 .49em .07em;
+  border: .095em solid #ffffff27;
+  border-radius: 1em;
+  transform: translateX(-50%) scaleX(1.06);
+  transform-origin: center;
+  color: #ffffff20;
+  text-shadow: -.028em -.05em .035em #d0fbff69,.05em .06em .04em #0c0824ad;
+  box-shadow: -.03em -.05em .05em #d0fbff61,.05em .06em .06em #0c082485,inset 0 .04em .05em #0c082480,inset 0 -.03em .05em #d0fbff88;
+}
+
+/* The DMG has six raked slots and a separate headphone recess. The CGB
+   perforations instead sit in staggered rows above the speaker cone. */
+.speaker {
+  width: 30em;
+  height: 17.5em;
+  right: 6.5em;
+  bottom: 10.4em;
+  transform: rotate(-26deg);
+  background: url(vents.svg) 0 0/100% 100% no-repeat;
+}
+.phones { display: none; }
+[data-device="classic"] [data-layout="portrait"] .phones {
+  display: block;
+  position: absolute;
+  pointer-events: none;
+  bottom: 1.8%;
+  left: 45%;
+  transform: translateX(-50%);
+  padding: .3em 1.05em;
+  color: #c3beb4;
+  text-shadow: 0 -.06em #767170,0 .07em #fff7;
+  font: bold 2.12em/1.26 Arial,sans-serif;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  border-radius: 2em;
+  box-shadow: inset .1em .14em .26em #41332287,0 .06em .14em #fff9;
+}
+.phones::after {
+  content: "";
+  position: absolute;
+  inset: 100% 12% auto auto;
+  width: 36%;
+  height: 78%;
+  background: repeating-linear-gradient(90deg,transparent 0 11%,#4e443961 18%,#fffb 23%,transparent 33%);
+}
+[data-device="color"] .speaker {
+  width: 23.8em;
+  height: 23.8em;
+  right: 5.3em;
+  bottom: 7em;
+  transform: none;
+  background-image: url(speaker.svg);
+}
+
+/* The sockets and pointer targets never move. Caps tilt and depress into
+   those sockets using the same input state for touch, keys and controllers. */
+.pause-menu { font-size: 1.5rem; }
+.touch-deck {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+#player .touch-deck button, .pad {
+  position: absolute;
+  touch-action: none;
+  pointer-events: auto;
+  transform: translate(-50%,-50%);
+}
+.pad {
+  left: 20.3%;
+  top: 67.7%;
+  width: 25.8em;
+  aspect-ratio: 1;
+  container-type: inline-size;
+  cursor: pointer;
+  --x: 0;
+  --y: 0;
+}
+[data-device="color"] .pad { left: 21%; top: 67%; width: 24.7em; }
+.pad::before, .pad-well, .pad-well::after, .rocker, .rocker::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.pad::before, .pad-well {
+  border-radius: 3.8cqw;
+  background: var(--socket);
+  box-shadow: var(--lip);
+}
+.pad::before { inset: -1% 31.7%; }
+.pad-well { inset: 31.7% -1%; }
+.pad-well::after { inset: -26% 32.2%; background: var(--socket); }
+.rocker {
+  inset: .6%;
+  background: url(rocker.svg) center/100% no-repeat;
+  transform: perspective(320cqw) translateY(-2.2%) rotateX(0deg) rotateY(0deg);
+  filter: drop-shadow(.8cqw 2.6cqw 1.26cqw #080713af) drop-shadow(2cqw 5.5cqw 3cqw #1c10246b);
+}
+.rocker::after {
+  opacity: .44;
+  background: url(grain.svg);
+  clip-path: polygon(34% 1%,66% 1%,66% 33%,99% 33%,99% 65%,66% 65%,66% 95%,34% 95%,34% 65%,1% 65%,1% 33%,34% 33%);
+}
+.pad.tilted .rocker {
+  transform: perspective(320cqw) translate(calc(var(--x) * 1%),calc(var(--y) * 1%))
+    rotateX(calc(var(--y) * -12deg)) rotateY(calc(var(--x) * 12deg));
+  filter: drop-shadow(calc(.4cqw - var(--x) * 1.4cqw) calc(1cqw - var(--y) * 1.4cqw) .85cqw #100b17a6)
+    drop-shadow(calc(1cqw - var(--x) * 2.4cqw) calc(1.6cqw - var(--y) * 2.4cqw) 2cqw #20162173);
+}
+.rocker i {
+  position: absolute;
+  width: 20%;
+  height: 17%;
+  background: repeating-linear-gradient(#0b0c125e 0 8%,#ffffff18 12% 21%,transparent 23% 38%);
+}
+.rocker i:first-child { top: 8%; left: 40%; }
+.rocker i:nth-child(2) { top: 40%; left: 6%; transform: rotate(-90deg); }
+.rocker i:nth-child(3) { top: 40%; right: 6%; transform: rotate(90deg); }
+.rocker i:last-child { bottom: 10%; left: 40%; transform: rotate(180deg); }
+[data-device="color"] .rocker i {
+  background: linear-gradient(160deg,#101117,#1b1b20 74%,#77797e 92%);
+  clip-path: polygon(50% 3%,97% 93%,4% 93%);
+}
+.pad button { width: 33.333%; height: 33.333%; }
+[data-key="up"] { left: 50%; top: 16.666%; }
+[data-key="down"] { left: 50%; top: 83.333%; }
+[data-key="left"] { left: 16.666%; top: 50%; }
+[data-key="right"] { left: 83.333%; top: 50%; }
+
+/* Magenta hard plastic in a sloped oval on the DMG. Each graphite
+   Color button instead has a molded letter and its own round opening. */
+[data-device="classic"] .touch-deck::before {
+  content: "";
+  position: absolute;
+  top: 67%;
+  left: 79%;
+  width: 36.2em;
+  height: 17.5em;
+  border-radius: 10em;
+  transform: translate(-50%,-50%) rotate(-26deg);
+  background: linear-gradient(174deg,#5848451c,#7669611a 72%,#ffffff29);
+  box-shadow: inset 0 .45em .8em #48353330,0 .42em .22em #fff7;
+}
+#player .touch-deck :is([data-key="A"],[data-key="B"]) {
+  width: 12.8em;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  container-type: inline-size;
+  background: var(--socket);
+  box-shadow: var(--lip);
+}
+[data-key="A"] { left: 87.3%; top: 64.65%; }
+[data-key="B"] { left: 70.7%; top: 69.35%; }
+[data-device="classic"] :is([data-key="A"],[data-key="B"])::before {
+  content: attr(aria-label);
+  position: absolute;
+  top: 124%;
+  left: 84%;
+  transform: translateX(-50%) rotate(-26deg) scaleX(1.16);
+  color: var(--silk);
+  font: 800 29cqw/1 Arial,sans-serif;
+}
+[data-device="color"] [data-key="A"] { left: 85.4%; top: 65.3%; }
+[data-device="color"] [data-key="B"] { left: 67.7%; top: 68.7%; }
+.touch-deck button span {
+  --surface: radial-gradient(ellipse at 68% 88%,#bd1953,#a40547 52%,#cd1e62 83%,#9b0944);
+  --flank: #6a032f;
+  --base: #430220;
+  position: absolute;
+  pointer-events: none;
+  inset: 3%;
+  font: bold 43cqw/1 Arial,sans-serif;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: transparent;
+  background:
+    radial-gradient(ellipse at 30% 10%,#ffffff3b,transparent 36%),
+    radial-gradient(ellipse at 35% 20%,transparent 56%,#130b1829 79%,#160811a3),
+    var(--surface);
+  transform: translateY(-8%);
+  box-shadow:
+    inset 1.4cqw 2.5cqw 2.6cqw #fff9,inset -2cqw -3cqw 3.8cqw #16091c5c,
+    0 4cqw var(--flank),0 7.5cqw var(--base),
+    1.3cqw 10cqw 3cqw #100613c2,4cqw 17cqw 8cqw #21152187;
+}
+[data-device="color"] .touch-deck button span {
+  --surface: radial-gradient(ellipse at 40% 24%,#35363a,#222327 70%,#353739);
+  --flank: #15151b;
+  --base: #0c0b10;
+  color: #303034;
+  text-shadow: -.8cqw -1.6cqw 1cqw #999b9b,1cqw 2cqw 1.5cqw #08070a;
+}
+.touch-deck button.held span {
+  transform: translateY(1%);
+  box-shadow:
+    inset 1.5cqw 3cqw 5cqw #11041aa3,inset -1cqw -2cqw 3cqw #20062175,
+    0 0 var(--flank),0 1cqw var(--base),0 1cqw 1cqw #10061399,0 2cqw 2cqw #21152126;
+}
+
+[data-key="select"] { left: 36.3%; }
+[data-key="start"] { left: 53.6%; }
+#player .touch-deck :is([data-key="select"],[data-key="start"]) {
+  width: 16.5em;
+  height: max(44px,11em);
+  top: 83.6%;
+  padding: 0;
+  color: transparent;
+  --angle: -26deg;
+  --rubber: linear-gradient(170deg,#a8a6ac,#81808b 57%,#605e69);
+}
+#player[data-device="color"] :is([data-key="select"],[data-key="start"]) {
+  left: 42.6%;
+  width: 14.6em;
+  top: 83.3%;
+  --angle: 0deg;
+  --rubber: linear-gradient(#48484e,#27262d 58%,#1d1c24);
+}
+#player[data-device="color"] [data-key="start"] { left: 57.4%; }
+.touch-deck :is([data-key="select"],[data-key="start"])::before,
+.touch-deck :is([data-key="select"],[data-key="start"])::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 10%;
+  width: 80%;
+  height: 4.1em;
+  border-radius: 5em;
+  /* Rotate the molded slot, rubber and legend inside a level hit area. */
+  rotate: var(--angle);
+  transform-origin: 50% 0;
+  transform: translateY(-50%);
+  background: var(--socket);
+  box-shadow: var(--lip),0 0 0 .78em #2b202027,0 .45em .6em .84em #fff4;
+}
+.touch-deck :is([data-key="select"],[data-key="start"])::after {
+  left: 12%;
+  width: 76%;
+  height: 3.6em;
+  background: url(grain.svg),var(--rubber);
+  transform: translateY(-65%);
+  box-shadow: inset 0 .25em .34em #fff7,0 .55em #333039,.32em 1em .64em #17131da6;
+}
+[data-device="color"] :is([data-key="select"],[data-key="start"])::before {
+  left: 15%;
+  width: 70%;
+  box-shadow: var(--lip),0 0 0 1em #130b261f,0 .45em .6em 1.1em #fff2;
+}
+[data-device="color"] :is([data-key="select"],[data-key="start"])::after { left: 17%; width: 66%; }
+.touch-deck :is([data-key="select"],[data-key="start"]).held::after {
+  transform: translateY(-46%) scaleY(.88);
+  box-shadow: inset 0 .34em .5em #100f17b0,0 0 #373540,0 .2em .2em #17131d66;
+}
+.touch-deck .key-label {
+  position: absolute;
+  top: calc(50% + 1.34em);
+  left: 50%;
+  transform: translateX(-50%) rotate(var(--angle)) scaleX(1.12);
+  transform-origin: 50% -1.34em;
+  color: var(--silk);
+  font: bold 2.85em/1 Arial,sans-serif;
+  letter-spacing: .045em;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+[data-device="color"] .key-label {
+  color: #ffffff52;
+  text-shadow: -.025em -.065em .07em #dcfbffa6,.065em .075em .055em #0d0a32a1;
+  transform: translateX(-50%) scaleX(1.03);
+  font-size: 2.75em;
+}
+@media (prefers-reduced-motion:no-preference) {
+  .rocker, .touch-deck button span, .touch-deck button::after {
+    transition: transform 135ms cubic-bezier(.18,.9,.32,1.35),box-shadow 115ms ease-out,filter 115ms ease-out;
+  }
+  .pad.tilted .rocker, .touch-deck button.held span, .touch-deck button.held::after {
+    transition-duration: 45ms;
+    transition-timing-function: ease-out;
+  }
+}
+
+/* On phones give the LCD a little more of the lens. Preserve full
+   thumb targets even when the case scales to less than 350px wide. */
+@container stage (max-width: 500px) or (max-height: 800px) {
+  [data-layout="portrait"] { --screen: 66; }
+  [data-device="color"] [data-layout="portrait"] { --screen: 67; }
+  [data-layout="portrait"] .bezel { height: 73em; }
+  [data-device="color"] [data-layout="portrait"] .bezel { --gap: 6.2em; height: 81em; }
+  [data-layout="portrait"] .power { left: 1.1%; font-size: 1.74em; }
+  [data-device="color"] [data-layout="portrait"] .power { left: 1.45%; font-size: 1.82em; }
+  [data-device="classic"] [data-layout="portrait"] .device-brand { top: 53.1%; }
+  [data-device="color"] [data-layout="portrait"] .device-brand { top: 55.8%; }
+  [data-layout="portrait"] .pad { top: 68.5%; width: 29.5em; }
+  #player [data-layout="portrait"] .touch-deck :is([data-key="A"],[data-key="B"]) { width: 15.6em; }
+  [data-device="classic"] [data-layout="portrait"] .touch-deck::before { width: 37.5em; height: 19em; }
+}
+@container stage (max-width: 355px) or (max-height: 640px) {
+  #player [data-layout="portrait"] .touch-deck :is([data-key="A"],[data-key="B"]) { width: 16.65em; }
+  #player[data-device="classic"] [data-layout="portrait"] [data-key="select"] { left: 32%; }
+  #player[data-device="classic"] [data-layout="portrait"] [data-key="start"] { left: 52%; }
+  #player[data-device="color"] [data-layout="portrait"] .touch-deck [data-key="select"] { left: 40%; }
+  #player[data-device="color"] [data-layout="portrait"] .touch-deck [data-key="start"] { left: 60%; }
+  #player [data-layout="portrait"] .touch-deck :is([data-key="select"],[data-key="start"]) { width: 18.5em; }
+  [data-layout="portrait"] .key-label { font-size: 3em; }
+  [data-device="classic"] [data-layout="portrait"] .speaker { right: 4.8em; }
+}
+
+/* Wide grip variants. On the DMG the speaker stays below A/B and the
+   rubber keys move under the cross. The Color has the opposite layout. */
+[data-layout="landscape"] .housing {
+  border-radius: 6em 6em 16em 6em;
+}
+[data-device="classic"] [data-layout="landscape"] { --h: 118; }
+[data-device="color"] [data-layout="landscape"] .housing {
+  border-radius: 10em 10em 24em 24em / 10em 10em 16em 16em;
+}
+[data-layout="landscape"] .bezel {
+  inset: 11em 36em 3em;
+  height: auto;
+  --gap: 7em;
+}
+[data-device="color"] [data-layout="landscape"] .bezel {
+  inset: 3em 36em;
+  height: auto;
+  --gap: 5.4em;
+}
+[data-device="color"] [data-layout="landscape"] .lens-mark { bottom: 2.6%; }
+[data-layout="landscape"] .stripe { height: 3em; }
+[data-layout="landscape"] .power { left: 1.35%; }
+[data-device="color"] [data-layout="landscape"] .power { left: 1.7%; }
+[data-device="classic"] [data-layout="landscape"] .crown { height: 8em; }
+[data-layout="landscape"] .crown span { left: 13em; font-size: 2.2em; }
+[data-layout="landscape"] .device-brand { top: 17%; left: 1.48%; font-size: 2.47em; }
+[data-device="color"] [data-layout="landscape"] .device-brand {
+  top: 13%;
+  left: 9.1%;
+  font-size: 4.35em;
+}
+[data-layout="landscape"] .pad { left: 9.1%; top: 45%; width: 27em; }
+[data-device="classic"] [data-layout="landscape"] .touch-deck::before {
+  top: 43%;
+  left: 90.9%;
+  width: 42.5em;
+  height: 20.3em;
+  transform: translate(-50%,-50%) rotate(-51deg);
+}
+#player [data-layout="landscape"] .touch-deck :is([data-key="A"],[data-key="B"]) { width: 16em; }
+#player [data-layout="landscape"] [data-key="A"] { left: 94.45%; top: 35.2%; }
+#player [data-layout="landscape"] [data-key="B"] { left: 87.35%; top: 50.8%; }
+[data-device="classic"] [data-layout="landscape"] :is([data-key="A"],[data-key="B"])::before {
+  left: 77%;
+  top: 122%;
+  transform: translateX(-50%) rotate(-35deg);
+}
+#player [data-layout="landscape"] .touch-deck :is([data-key="select"],[data-key="start"]) {
+  width: 15em;
+  top: 80%;
+  --angle: -14deg;
+}
+#player[data-device="color"] [data-layout="landscape"] .touch-deck :is([data-key="select"],[data-key="start"]) {
+  --angle: 0deg;
+}
+#player [data-layout="landscape"] .touch-deck [data-key="select"] { left: 5.1%; }
+#player [data-layout="landscape"] .touch-deck [data-key="start"] { left: 13.1%; }
+#player[data-device="color"] [data-layout="landscape"] .touch-deck [data-key="select"] { left: 86.9%; }
+#player[data-device="color"] [data-layout="landscape"] .touch-deck [data-key="start"] { left: 94.9%; }
+[data-layout="landscape"] .key-label { font-size: 2.56em; }
+[data-layout="landscape"] .speaker {
+  bottom: 16%;
+  left: 90.9%;
+  width: 23em;
+  height: 13.4em;
+  transform: translateX(-50%) rotate(-26deg);
+}
+[data-device="color"] [data-layout="landscape"] .speaker {
+  left: 9.1%;
+  bottom: 13%;
+  width: 20em;
+  height: 20em;
+  transform: translateX(-50%);
+}
+@container stage (max-height: 450px) or (max-width: 710px) {
+  #player [data-layout="landscape"] .touch-deck :is([data-key="select"],[data-key="start"]) {
+    --angle: 0deg;
+    top: 81.5%;
+  }
+  #player [data-layout="landscape"] .touch-deck :is([data-key="A"],[data-key="B"]) { width: 18.4em; }
+  [data-layout="landscape"] .key-label { font-size: 3em; }
+  [data-device="classic"] [data-layout="landscape"] .touch-deck::before { width: 43.8em; height: 21.5em; }
+}
+
+#player.screen-only .housing {
+  width: var(--scaled-width);
+  height: var(--scaled-height);
+}
+#player.screen-only :is(.housing,.bezel,.lcd) {
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+}
+#player.screen-only :is(.bezel,.lcd) { inset: 0; width: 100%; height: 100%; }
+.screen-only .housing > :not(.bezel),
+.screen-only .bezel > :not(.lcd,.pause-menu),
+#player.screen-only .housing::before, #player.screen-only .housing::after,
+.screen-only .bezel::before, .screen-only .bezel::after, .screen-only .lcd::after { display: none; }
+
+/* Touch-only play. Leave the picture clear between the two thumbs. */
+.touch-overlay {
+  --pad: clamp(114px,32cqw,136px);
+  --edge: clamp(8px,2.4cqw,24px);
+  --base: clamp(58px,9cqh,86px);
+  --key: clamp(44px,13cqw,60px);
+  position: absolute;
+  inset: 0;
+  color: #fff;
+  pointer-events: none;
+  text-shadow: 0 1px 3px #07041c;
+}
+#player:not(.screen-only) .touch-overlay,
+.play-space:has(.pause-menu:not([hidden])) .touch-overlay { display: none; }
+#player .touch-overlay button, .directions {
+  position: absolute;
+  touch-action: none;
+  pointer-events: auto;
+  color: inherit;
+  text-shadow: inherit;
+}
+#player .touch-overlay > button, #player .directions button {
+  background: #10102155;
+  border: 1.5px solid #fff9;
+  box-shadow: 0 1px 3px #05051766;
+  border-radius: 50%;
+  width: var(--key);
+  height: var(--key);
+  font-size: 26px;
+}
+#player .touch-overlay .held {
+  background: #fff9;
+  color: #111125;
+  text-shadow: none;
+  border-color: #fff;
+}
+.directions {
+  width: var(--pad);
+  height: var(--pad);
+  left: var(--edge);
+  bottom: var(--base);
+}
+#player .directions button {
+  width: 34%;
+  height: 34%;
+  border-radius: 25%;
+  display: grid;
+  place-items: center;
+}
+.directions button::after {
+  content: "";
+  border: solid currentColor;
+  border-width: 3px 3px 0 0;
+  width: 23%;
+  aspect-ratio: 1;
+  rotate: 45deg;
+}
+[data-virtual="up"] { left: 33%; top: 0; rotate: -90deg; }
+[data-virtual="left"] { left: 0; top: 33%; rotate: 180deg; }
+[data-virtual="right"] { right: 0; top: 33%; }
+[data-virtual="down"] { left: 33%; bottom: 0; rotate: 90deg; }
+[data-virtual="A"] { right: var(--edge); bottom: calc(var(--base) + var(--pad) * .47); }
+[data-virtual="B"] { right: calc(var(--edge) + var(--key) + 6px); bottom: calc(var(--base) + var(--pad) * .14); }
+#player .touch-overlay :is([data-virtual="select"],[data-virtual="start"],[data-virtual="L"],[data-virtual="R"]) {
+  width: var(--button-width,64px);
+  height: var(--button-height,44px);
+  border-radius: 22px;
+  font-size: 20px;
+}
+[data-virtual="select"] { left: calc(var(--edge) + var(--pad) / 2 - 32px); bottom: 8px; }
+[data-virtual="start"] { right: calc(var(--edge) + var(--key) - 29px); bottom: 8px; }
+[data-virtual="L"], [data-virtual="R"] { top: 56px; }
+[data-virtual="L"] { left: var(--edge); }
+[data-virtual="R"] { right: var(--edge); }
+/* On a full-height Advance screen, keep the shoulders below the side columns. */
+@container stage (min-height: 320px) {
+  .side-tools :is([data-virtual="L"],[data-virtual="R"]) { top: auto; bottom: 8px; }
+  .side-tools[data-device="advance"] [data-virtual="select"] { left: calc(var(--edge) + 72px); }
+  .side-tools[data-device="advance"] [data-virtual="start"] { right: calc(var(--edge) + 72px); }
+  .side-tools .touch-overlay { --pad: 114px; --key: 46px; }
+}
+@container stage (orientation: portrait) {
+  /* Use spare height above the controls before covering any of the LCD. */
+  #player.screen-only .play-space:has(.touch-overlay:not([hidden])) .handheld {
+    padding-bottom: clamp(0px,100cqh - var(--scaled-height) - var(--toolbar-space),224px);
+  }
+  [data-virtual="L"], [data-virtual="R"] { top: auto; bottom: calc(var(--base) + var(--pad) + 12px); }
+}
+@container stage (orientation: portrait) or (max-height: 319px) {
+  [data-virtual="select"] { left: auto; right: calc(50% + 4px); }
+  [data-virtual="start"] { right: auto; left: calc(50% + 4px); }
+}
+@container stage (max-height: 319px) {
+  .side-tools .touch-overlay { --edge: calc(var(--tool-size) + 2px); }
+  .touch-overlay {
+    --base: 8px;
+    --pad: min(110px,50cqw - var(--edge) - 33px,100cqh - var(--toolbar-space) - 54px);
+    --key: min(44px,var(--pad) * .44);
+    --button-width: 58px;
+    --button-height: 36px;
+  }
+  [data-virtual="L"], [data-virtual="R"] { top: calc(var(--toolbar-space) + 4px); bottom: auto; }
+}
+@container stage (max-height: 319px) and (max-width: 440px) {
+  [data-virtual="select"], [data-virtual="start"] { left: calc(50% - 29px); right: auto; }
+  [data-virtual="select"] { bottom: 48px; }
+}
