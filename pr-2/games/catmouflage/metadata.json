@@ -1,0 +1,22 @@
+{
+  "title": "Catmouflage",
+  "section": "experiments",
+  "order": 15,
+  "device": "advance",
+  "rom": "catmouflage.gba",
+  "cover": "cover.png",
+  "instructions": "instructions.html",
+  "color": "#5a2a1e",
+  "theme": {
+    "paper": "#1a1310",
+    "ink": "#f6ead2",
+    "accent": "#e0a63a",
+    "trim": "#3a2418",
+    "border": "#8a5a2c",
+    "shade": "#120c0ad4",
+    "toolbar": "#f6ead2",
+    "highlight": "#f2c46b",
+    "button": "#b8402c",
+    "button-ink": "#fff4e0"
+  }
+}

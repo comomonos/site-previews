@@ -1,0 +1,23 @@
+{
+  "title": "Ashgate GBC",
+  "section": "experiments",
+  "order": 30,
+  "device": "color",
+  "rom": "ashgate-gbc.gbc",
+  "cover": "cover.png",
+  "coverTitle": "Ashgate",
+  "badge": "GBC",
+  "instructions": "instructions.html",
+  "theme": {
+    "paper": "#14091c",
+    "ink": "#ffdfbf",
+    "accent": "#f8d020",
+    "trim": "#4a1410",
+    "border": "#c8441c",
+    "shade": "#100619d1",
+    "toolbar": "#ffe4c5",
+    "highlight": "#f07820",
+    "button": "#f07820",
+    "button-ink": "#200c18"
+  }
+}
