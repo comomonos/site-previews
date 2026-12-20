@@ -1,2 +1,0 @@
-Comomonos PR announcement test, revision 2.
-The same preview URL now serves the second test commit.
