@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta name="robots" content="noindex, nofollow">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="simple.css">
+  <link rel="stylesheet" href="site.css">
+  <title>ASHGATE GBC</title>
+</head>
+<body>
+  <main id="page">
+    <h1>ASHGATE <span class="badge">GBC</span></h1>
+    <p class="tagline">A first-person shooter for the Game Boy Color.</p>
+    <p class="about">This is the Game Boy Color version of ASHGATE: it runs faster and has enhanced graphics and music.</p>
+
+    <div id="game">
+      <canvas id="mainCanvas" width="160" height="144">No Canvas Support</canvas>
+    </div>
+
+    <section id="keys">
+      <h2>Keys</h2>
+      <ul>
+        <li><span class="keycaps"><kbd>&uarr;</kbd><kbd>&darr;</kbd></span> Move forward and backward</li>
+        <li><span class="keycaps"><kbd>&larr;</kbd><kbd>&rarr;</kbd></span> Turn</li>
+        <li><span class="keycaps"><kbd>Z</kbd> + <kbd>&larr;</kbd><kbd>&rarr;</kbd></span> Move sideways</li>
+        <li><span class="keycaps"><kbd>X</kbd></span> Fire</li>
+        <li><span class="keycaps"><kbd>Tab</kbd></span> Change weapon</li>
+        <li><span class="keycaps"><kbd>Enter</kbd></span> Start</li>
+      </ul>
+      <p class="hint">Click the page first, so that the browser lets the game play sound.</p>
+    </section>
+  </main>
+
+  <div id="controller">
+    <div id="controller_dpad">
+      <div id="controller_left"></div>
+      <div id="controller_right"></div>
+      <div id="controller_up"></div>
+      <div id="controller_down"></div>
+    </div>
+    <div id="controller_select" class="capsuleBtn">Select</div>
+    <div id="controller_start" class="capsuleBtn">Start</div>
+    <div id="controller_b" class="roundBtn">B</div>
+    <div id="controller_a" class="roundBtn">A</div>
+  </div>
+
+  <script>const ROM_FILENAME = 'ashgate.gbc';</script>
+  <script src="binjgb.js"></script>
+  <script src="simple.js"></script>
+</body>
+</html>
