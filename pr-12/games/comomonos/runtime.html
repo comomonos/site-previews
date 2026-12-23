@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Comomonos</title>
+<link rel="stylesheet" href="/site-previews/pr-12/assets/site.css">
+<style>
+  html, body { margin: 0; height: 100%; background: #07060d; overflow: hidden; }
+  /* SDL sets an inline CSS size on the canvas. !important keeps the canvas at the viewport size. SDL scales the frame
+     by an integer factor and centres the frame in the canvas. */
+  canvas { position: fixed; left: 0; top: 0; width: 100vw !important; height: 100vh !important; display: block; outline: none; image-rendering: pixelated; }
+  #loading { position: fixed; inset: 0; display: flex; flex-direction: column; gap: 8px; align-items: center;
+             justify-content: center; background: #07060d; font-size: 15px; }
+  #stats { color: #b698ec; white-space: pre; font-size: 12px; }
+  #bar { display: flex; gap: 3px; }
+  #bar i { width: 7px; height: 7px; background: #331c63; }
+  #bar i.lit { background: #3cae94; }
+  #retry { color: #ffe66b; background: #331c63; padding: 3px 12px; border: 0; cursor: pointer; }
+</style>
+</head>
+<body>
+<canvas id="canvas" tabindex="-1" oncontextmenu="event.preventDefault()"></canvas>
+<div id="loading" role="status">
+  <div id="label">Loading Comomonos…</div>
+  <div id="bar"></div><div id="stats" aria-hidden="true"> </div>
+  <button id="retry" hidden onclick="location.reload()">Try again</button>
+</div>
+<script>
+  function loadingFailed(error) {
+    console.error(error);
+    document.getElementById('label').textContent = 'Could not load the game.';
+    document.getElementById('retry').hidden = false;
+    bar.remove();
+    stats.remove();
+  }
+  // The release importer sets BYTES to the uncompressed size of game.wasm.
+  var BYTES = 14062368, BLOCKS = 16;
+  var bar = document.getElementById('bar'), stats = document.getElementById('stats');
+  for (var i = 0; i < BLOCKS; i++) bar.appendChild(document.createElement('i'));
+  // [time in ms, bytes received] samples from the last second, for the download speed
+  var samples = [];
+  function megabytes(bytes) { return (bytes / 1e6).toFixed(1); }
+  function showProgress(bytes) {
+    var lit = Math.floor(Math.min(bytes / BYTES, 1) * BLOCKS), now = performance.now();
+    for (var i = 0; i < BLOCKS; i++) bar.children[i].className = i < lit ? 'lit' : '';
+    samples.push([now, bytes]);
+    while (samples.length > 2 && now - samples[0][0] > 1000) samples.shift();
+    var elapsed = (now - samples[0][0]) / 1000, speed = elapsed > 0 ? (bytes - samples[0][1]) / elapsed : 0;
+    stats.textContent = megabytes(bytes) + ' / ' + megabytes(BYTES) + ' MB   ' +
+                          (speed >= 1e6 ? megabytes(speed) + ' MB/s' : Math.round(speed / 1e3) + ' kB/s');
+  }
+  var Module = {
+    canvas: document.getElementById('canvas'),
+    onAbort: loadingFailed,
+    instantiateWasm: function (imports, onSuccess) {
+      fetch('game.wasm').then(function (response) {
+        if (!response.ok) throw new Error('game.wasm: ' + response.status);
+        var reader = response.body.getReader(), chunks = [], received = 0;
+        function next() {
+          return reader.read().then(function (chunk) {
+            if (chunk.done) return new Blob(chunks).arrayBuffer();
+            chunks.push(chunk.value);
+            received += chunk.value.length;
+            showProgress(received);
+            return next();
+          });
+        }
+        return next();
+      }).then(function (bytes) {
+        return WebAssembly.instantiate(bytes, imports);
+      }).then(function (result) {
+        onSuccess(result.instance, result.module);
+      }).catch(loadingFailed);
+      return {};
+    },
+    postRun: function () { document.getElementById('loading').remove(); }
+  };
+</script>
+<script async src="game.js" onerror="loadingFailed(event)"></script>
+</body>
+</html>
