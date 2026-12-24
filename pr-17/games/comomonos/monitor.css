@@ -1,0 +1,308 @@
+/* Facing the monitor, light above and to the left. One em = 1/100 case width.
+   Shape and material references
+   https://commons.wikimedia.org/wiki/File:IBM_8513_monitor.jpg
+   https://www.visualalchemy.tv/product/1990_13_nec_multisync_3d_computer_monitor_158/crt_computer_monitors_13_and_under
+   The button-driven OSD is an adaptation of later multisync controls. */
+.monitor {
+  --grain: url(/site-previews/pr-17/assets/player/grain.svg);
+  --resin: #cdc7b6;
+  --mark: #403f39;
+  position: relative;
+  top: calc(var(--toolbar-space) / 2);
+  /* The 97% stage sits inside a 3.35em tube border and 1.34em lip. */
+  --w: 100;
+  --h: 90;
+  --screen: 87.9014;
+  font-size: calc(var(--scaled-width) / var(--screen));
+  width: calc(var(--w) * 1em);
+  height: calc(var(--h) * 1em + var(--extra-height,0px));
+  image-rendering: auto;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  isolation: isolate;
+}
+/* Cast shadow, rounded swivel neck and chamfered plinth. */
+.foot {
+  position: absolute;
+  bottom: .7em;
+  height: 4.2em;
+  left: 21em;
+  width: 58em;
+  border-radius: 2em 2em .85em .85em;
+  background: var(--grain),
+    linear-gradient(#413d36, #7a7467 28%, #b4ad9c 39%, #d4ccba 44%, #a59f91 48%, #999388 88%, #504d45);
+  box-shadow: inset .45em 0 .45em #ffffee3d, inset -.5em 0 .6em #2b231965,
+    0 .5em .4em #020108, 0 1.1em 2em #020107, 0 1em 3em 3em #07051299;
+}
+.foot::before {
+  content: "";
+  position: absolute;
+  inset: -5.3em 7.5em 2.7em;
+  border-radius: 0 0 35% 35% / 0 0 55% 55%;
+  background: var(--grain), linear-gradient(#151310 17%, transparent 100%),
+    linear-gradient(90deg, #36332e, #8b887b 12%, #d6cfbc 28%, #a5a18e 66%, #4f4b43);
+  box-shadow: inset 0 -.3em .35em #231e1980, 0 .4em .6em #171510ba;
+}
+.cabinet {
+  position: absolute;
+  inset: 0 0 8em;
+  border-radius: 1.85em;
+  background: var(--grain),
+    linear-gradient(100deg, #f8f6e8 0%, #c4beaf 58%, #b3ac9d);
+  box-shadow: inset .15em .24em .17em #fffff2, inset -.25em -.35em .38em #48443ff2,
+    inset -.7em -.85em .55em #443f3a5e, .13em .35em .1em #615c54, .19em .55em .1em #302d29,
+    .22em 1.2em .3em #686257, .22em 1.6em .5em #161113, .8em 2.4em 3em #030107bf,
+    0 2em 7em #030107e6;
+}
+.cabinet::before {
+  content: "";
+  position: absolute;
+  inset: .72em .78em 1em;
+  border-radius: 1.05em;
+  background: var(--grain),
+    linear-gradient(90deg, #463d3233, transparent 1.4% 98.3%, #31291c5c),
+    linear-gradient(0deg,#31271d44,transparent 1.2% 98.8%, #fffbeea3),
+    radial-gradient(ellipse at 2% -15%, #edeadb, transparent 67%),
+    radial-gradient(ellipse at 97% 120%, #a9a290, transparent 60%), var(--resin);
+  box-shadow: 0 -.15em .12em #49443a, -.09em 0 .12em #645c51, 0 .14em .14em #f8f6e6,
+    inset .1em .14em .12em #fffce9, inset -.08em -.13em .12em #676155;
+}
+/* The darker return at the top and the lit sill at the bottom are parts of
+   one deep moulding. A curved aperture leaves a small black overscan area. */
+.tube {
+  position: absolute;
+  left: 3.35em;
+  right: 3.35em;
+  top: 3.65em;
+  height: 68.7em;
+  border-radius: 3em;
+  background: var(--grain), conic-gradient(from 0deg, #736c61 0deg 51deg,
+    #9c9587 54deg, #bab5a7 124deg, #efeada 128deg, #e1dbca 232deg,
+    #a09989 236deg, #888171 304deg, #696358 308deg, #736c61);
+  box-shadow: 0 -.2em .22em #514b3f7a, 0 .28em .27em #fffcecdb,
+    inset .2em .36em .55em #615a4966, inset -.1em -.24em .25em #fff6;
+}
+.profile { position: absolute; width: 0; height: 0; }
+.lip, .glass {
+  position: absolute;
+  inset: 1.22em 1.34em;
+  clip-path: url(#bulb);
+}
+.lip {
+  filter: drop-shadow(0 -.48em .46em #302a2099) drop-shadow(0 .09em .2em #353025);
+  clip-path: none;
+}
+.lip::before {
+  content: "";
+  position: absolute;
+  inset: -.14em -.11em;
+  clip-path: url(#bulb);
+  background: #100e0b;
+}
+.glass {
+  overflow: hidden;
+  container: glass / size;
+  background: radial-gradient(ellipse at center, #12141d 38%, #090912 75%, #040509);
+  isolation: isolate;
+}
+.glass::after, .glass::before {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  inset: 0;
+  border-radius: 14% / 17%;
+}
+/* Reflections run across the game and OSD, never across the plastic. */
+.glass::after {
+  background:
+    radial-gradient(ellipse 42% 67% at -1% 24%, #d9eaff1c, #c0e0ff09 48%, transparent 78%),
+    radial-gradient(ellipse 72% 21% at 45% -6%, #eaf5ff22, transparent 90%),
+    radial-gradient(ellipse 9% 67% at 103% 54%, #cce8ff21,transparent),
+    linear-gradient(132deg, #fff3 0%, #ffffff0a 10%, transparent 28%);
+  box-shadow: inset .65em .8em 1.5em .25em #020403e0, inset -.4em -.3em .65em #070706c9,
+    inset 0 0 2.1em .75em #0908139c, 0 0 0 10em #050608;
+}
+.glass::before {
+  inset: 2% 5%;
+  background: linear-gradient(104deg, transparent 0 5%, #e4f6ff 5.2% 13%, transparent 13.2% 14%, #e4f6ff 14.2% 24%, transparent 24.2%);
+  opacity: .07;
+  filter: blur(.5em);
+  transform: skewY(-6deg);
+  mask-image: radial-gradient(ellipse 39% 48% at 3% 7%, black 25%, transparent);
+  z-index: 1;
+}
+.monitor .glass::after { z-index: 2; }
+/* The shader leaves the unlit corners transparent. Keep the SDL canvas
+   available for input without showing its flat image behind the glass. */
+#screen.filtered { background: transparent; }
+#screen.filtered iframe { opacity: 0; }
+#screen.filtered iframe:fullscreen { opacity: 1; }
+#screen.filtered iframe:-webkit-full-screen { opacity: 1; }
+.console {
+  position: absolute;
+  inset: 72.65em 4.8em auto;
+  height: 8em;
+  display: flex;
+  align-items: center;
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--mark);
+}
+.badge {
+  letter-spacing: -.06em;
+  margin-right: auto;
+  font-style: italic;
+  text-shadow: 0 .08em .06em #fff8;
+}
+.badge b {
+  display: block;
+  font-size: 1.88em;
+  line-height: 1.1;
+  letter-spacing: -.055em;
+  font-weight: 1000;
+  color: #333737;
+}
+.badge b::before {
+  content: "";
+  display: inline-block;
+  margin-right: .18em;
+  width: 1.18em;
+  height: .71em;
+  transform: skewX(-17deg);
+  background: linear-gradient(90deg, #b04a38 29%, transparent 29% 35%, #467c5c 35% 65%, transparent 65% 71%, #345693 71%);
+}
+.badge small {
+  padding-left: 2.15em;
+  font-size: 1.12em;
+  letter-spacing: .045em;
+  font-style: normal;
+}
+.keys { display: flex; align-items: center; gap: .46em; }
+#player .keys button, #player #standby {
+  position: relative;
+  display: grid;
+  place-items: center;
+  color: var(--mark);
+  font: inherit;
+  font-weight: 700;
+  width: 5.3em;
+  height: 6.6em;
+  border-radius: .5em;
+}
+#player #menu { width: 7.1em; margin-right: 1.1em; }
+#player .keys button:nth-child(4) { margin-left: .95em; }
+.keys button span {
+  position: absolute;
+  top: .55em;
+  line-height: 1;
+  font-size: 1.05em;
+  text-shadow: 0 .065em #fff8;
+}
+.keys [data-adjust] span { font-size: 1.85em; top: .045em; }
+#menu span { letter-spacing: .03em; }
+.keys button::before, #standby::before {
+  content: "";
+  position: absolute;
+  inset: 2.44em .23em 1.1em;
+  border-radius: .58em;
+  background: #201e18;
+  box-shadow: 0 -.12em .22em #28272084, 0 .19em .15em #fffce4, inset 0 .16em .45em #080706;
+}
+.keys button::after, #standby::after {
+  content: "";
+  position: absolute;
+  inset: 2.55em .48em 1.61em;
+  border-radius: .43em;
+  background: var(--grain), linear-gradient(#e4dfd1, #ccc6b6 37%, #bdb8a8 80%, #a59f90);
+  box-shadow: inset .13em .19em .17em #fffdeb, inset -.11em -.13em .1em #6b6251,
+    0 .27em .06em #787364, .09em .41em .17em #0d0906, .16em .51em .33em #423b2c80;
+  transition: transform 85ms ease-out, box-shadow 85ms, filter 85ms;
+}
+.keys button:active::after, #standby:active::after, .off #standby::after {
+  transform: translateY(.32em);
+  box-shadow: inset 0 .22em .28em #38342a75, inset 0 -.13em .1em #827e73, 0 .09em .12em #100c06;
+  filter: brightness(.9);
+}
+.indicator {
+  margin: 0 1.7em 0 3.5em;
+  width: 1.65em;
+  height: .68em;
+  border-radius: .2em;
+  background: linear-gradient(#79e046, #c5ff76);
+  box-shadow: inset 0 0 .22em #346c11, 0 0 0 .19em #36352a, 0 .22em .15em .16em #fffada,
+    0 0 1em .13em #8aff2eaa, 0 0 .34em .03em #94fa38;
+}
+#player #standby { width: 6.6em; }
+#standby::before { inset: .83em .26em .68em; border-radius: .6em; }
+#standby::after {
+  inset: 1em .58em 1.27em;
+  background: var(--grain), linear-gradient(135deg,#c8c4b8,#aca899 80%,#918a7a);
+}
+#standby svg {
+  color: #55554b;
+  width: 2.2em;
+  height: 2.2em;
+  z-index: 1;
+  position: relative;
+  top: -.1em;
+}
+#standby:active svg, .off #standby svg { transform: translateY(.32em); }
+.off .indicator { background: #3a422a; box-shadow: 0 0 0 .18em #3d392b, 0 .17em .14em .15em #fff8; }
+.off .glass { background: radial-gradient(ellipse at 63% 34%, #252930, #12151b 84%); }
+.off #stage { visibility: hidden; }
+@media (prefers-reduced-motion: no-preference) {
+  .off #stage { animation: collapse .26s ease-in both; }
+  @keyframes collapse {
+    0% { visibility: visible; }
+    65% { transform: scale(1,.008); filter: brightness(4); }
+    97% { visibility: visible; transform: scale(.02,.008); }
+    100% { visibility: hidden; transform: scale(0); }
+  }
+}
+
+/* A deeper control strip leaves room for fingers on a narrow phone. */
+@container workspace (max-width: 600px) or (max-height: 540px) {
+  .monitor { --extra-height: 16px; }
+  .console { height: calc(8em + 16px); inset-inline: 3.2em; }
+  .badge { font-size: .88em; }
+  .badge small { display: none; }
+  .keys { gap: 0; }
+  .keys button span { font-size: max(1.05em,8px); }
+  .keys [data-adjust] span { font-size: max(1.85em,14px); }
+  #player .keys button, #player #standby {
+    width: 10em;
+    height: calc(6.6em + 15px);
+  }
+  #player #menu { width: 12em; }
+  .keys button::before { inset: 44% .6em .7em; }
+  .keys button::after { inset: calc(44% + .16em) .94em 1.24em; }
+  .indicator { margin: 0 1.4em 0 2em; }
+  #standby::before { inset-block: 1.8em; }
+  #standby::after { inset-block: 2em 2.4em; }
+  #standby svg { width: 3.5em; height: 3.5em; }
+}
+@media (max-height: 630px) and (orientation: landscape) {
+  .monitor { --h: 82; --extra-height: 15px; }
+  .foot { display: none; }
+  .cabinet { bottom: 0; }
+  .console { height: calc(8em + 15px); }
+  .keys button span { font-size: max(8px,1.1em); }
+  .keys [data-adjust] span { font-size: max(14px,1.9em); }
+}
+.screen-only .tube, .screen-only .glass {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: none;
+  border-radius: 0;
+  box-shadow: none;
+  background: #07060d;
+}
+.screen-only .monitor {
+  width: var(--scaled-width);
+  height: var(--scaled-height);
+}
+.screen-only .glass { clip-path: none; }
+.screen-only :is(.console,.foot,.cabinet,.lip),
+.screen-only .glass::before, .screen-only .glass::after { display: none; }
+.screen-only #stage { width: 100%; }
