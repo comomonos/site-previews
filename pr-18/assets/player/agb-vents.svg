@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 270 214">
+  <defs>
+    <linearGradient id="lip" x2="0" y2="1">
+      <stop stop-color="#15081f" stop-opacity=".66"/>
+      <stop offset=".54" stop-color="#31142b" stop-opacity=".17"/>
+      <stop offset="1" stop-color="#fff" stop-opacity=".6"/>
+    </linearGradient>
+    <linearGradient id="wall" x2="0" y2="1">
+      <stop stop-color="#080716" stop-opacity=".94"/>
+      <stop offset=".72" stop-color="#180e23" stop-opacity=".68"/>
+      <stop offset="1" stop-color="#311631" stop-opacity=".44"/>
+    </linearGradient>
+    <g id="slot">
+      <rect x="1" y="1" width="268" height="24" rx="12" fill="url(#lip)"/>
+      <rect x="4" y="4" width="262" height="17" rx="8.5" fill="url(#wall)"/>
+      <rect x="10" y="5" width="250" height="8" rx="4" fill="#090713" opacity=".8"/>
+    </g>
+  </defs>
+  <use href="#slot"/>
+  <use href="#slot" y="47"/>
+  <use href="#slot" y="94"/>
+  <use href="#slot" y="141"/>
+  <use href="#slot" y="188"/>
+</svg>
