@@ -1,0 +1,25 @@
+{
+  "title": "Grimfish",
+  "section": "games",
+  "order": 20,
+  "device": "color",
+  "rom": "grimfish.gbc",
+  "cover": "cover.png",
+  "itch": "https://comomonos.itch.io/grimfish",
+  "color": "#45b4a1",
+  "shell": "#00999b",
+  "motion": "bob",
+  "instructions": "instructions.html",
+  "theme": {
+    "paper": "#523984",
+    "ink": "#fff7d6",
+    "accent": "#ffa326",
+    "trim": "#181829",
+    "border": "#775dab",
+    "shade": "#181829cc",
+    "toolbar": "#fff7d6",
+    "highlight": "#ff9c21",
+    "button": "#ff9c21",
+    "button-ink": "#331f06"
+  }
+}
