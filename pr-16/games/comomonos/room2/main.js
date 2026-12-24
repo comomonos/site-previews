@@ -184,9 +184,8 @@ async function start() {
     speech.stop();
     speech.play(lines.formatted);
     caught = true;
-    nervous = false;
   }
-  let caught = false, nervous = false;
+  let caught = false; // while the troop shouts
   function close() {
     if (!active) return;
     left = loaded === active;
@@ -579,9 +578,6 @@ async function start() {
     }
     if (active && !walk) mode = 'use';
     if (caught && !speech.busy) caught = false;
-    // He stays calm until he has to answer.
-    if (speech.speaker === 'courier') nervous = true;
-    courier.worry(caught && nervous);
     // He looks up at the hatch, where the voice comes from.
     if (caught && mode === 'idle' && speech.busy && speech.speaker !== 'courier') turn(Math.atan2(room.ladder.x-position.x,room.ladder.z-position.z),dt*.6);
     const stepped = courier.animate(dt,mode,clock.time,active || leaving ? null : caught ? hatch : thingNear?.hit.position,speech.talking);

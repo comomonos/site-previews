@@ -118,7 +118,6 @@ export async function createCourier() {
     if (part.isMesh) findMiddles(part.geometry,part === head.children[0] ? (normal,i) => normal.getZ(i) > .5 : undefined);
   });
 
-  let nervous = false;
   let phase = 0, frame = -1, scare = 0, fidget = 0, idle = 0, foot = 0;
   let headTurn = 0, headTilt = 0;
   const local = new THREE.Vector3();
@@ -135,7 +134,7 @@ export async function createCourier() {
     const swing = [wave,-wave], lift = [Math.max(0,wave2),Math.max(0,-wave2)];
     // After a few idle seconds he looks at his watch, taps a foot or scratches his cap, in turn.
     const cycle = idle % 7, busy = idle > 3 && cycle > 4.6;
-    fidget = nervous ? 0 : busy ? 1+Math.floor(idle/7) % 3 : 0;
+    fidget = busy ? 1+Math.floor(idle/7) % 3 : 0;
     let turn = 0, tilt = 0;
     if (target) {
       local.copy(target);
@@ -147,7 +146,6 @@ export async function createCourier() {
       }
     }
     if (fidget === 1) { turn = -.35; tilt = .45; }
-    if (nervous) turn = turn*.4+(Math.floor(time*1.7) % 2 ? .6 : -.6);
     headTurn += (turn-headTurn)*.35;
     headTilt += (tilt-headTilt)*.35;
     head.rotation.set(headTilt+(talking && frame % 3 ? .09 : 0),headTurn,mode === 'walk' ? wave*.06 : 0);
@@ -161,15 +159,12 @@ export async function createCourier() {
       else if (mode === 'use') { a = [-1,0,-side*.15]; b = -.75+(Math.sin(time*9+i*2) > .4 ? .2 : 0); }
       else if (fidget === 1 && i === 0) { a = [-.75,.5,-.2]; b = -1.5; }
       else if (fidget === 3 && i === 1) { a = [-2.5,0,-.1+(frame % 4 < 2 ? .14 : 0)]; b = -1.1; }
-      // He wrings his hands.
-      else if (nervous) { a = [-.85+(frame+i & 1)*.09,0,-side*.3]; b = -1.35; }
       if (scare > .25) { a = [-2.6,0,side*.5]; b = -.3; }
       upper.rotation.set(...a);
       lower.rotation.x = b;
       thighs[i].upper.rotation.x = c;
       thighs[i].lower.rotation.x = d;
     }
-    if (nervous && mode === 'idle') thighs[1].upper.rotation.x = frame % 4 < 2 ? -.2 : 0;
     if (fidget === 2) thighs[1].upper.rotation.x = frame % 6 < 3 ? -.16 : 0;
     const breath = Math.sin(time*2.4)*.012;
     body.scale.set(1,1+breath,1);
@@ -183,5 +178,5 @@ export async function createCourier() {
     foot = half;
     return true;
   }
-  return {model, material, animate, startle() { scare = .8; }, worry(on) { nervous = on; }};
+  return {model, material, animate, startle() { scare = .8; }};
 }

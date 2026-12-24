@@ -21,17 +21,20 @@ export const lines = {
   wall: ["A wall. It was here first."],
   idle: ["Nobody down here to sign for anything.", "It hums. I hum back.", "I deliver bananas. I don't test games. Officially."],
   /* After FORMAT C:, once. The troop shouts from the room above. Lobo plays Quake on this PC, the others keep things on
-     it, and nobody knows yet that it is broken. Each entry stays on the screen as a whole. */
+     it, and only the courier knows that it is empty. Each entry stays on the screen as a whole. */
   formatted: [
     {who:'lobo', text:"One second. Last boss. And then... QUAKE!"},
     {who:'lobo', text:"All night! Me, that PC and a rocket launcher!"},
-    {who:'courier', text:"Quake? Tonight? On... this PC?"},
+    {who:'courier', text:"Good news. That PC has never had this much free space."},
     {who:'samu', text:"Leave it on after! My backup is on that disk. It's the only one."},
-    {who:'courier', text:"The only... one."},
+    {who:'courier', text:"One backup. It contained optimism."},
     {who:'kartones', text:"The expedition maps are there too. I did not make copies. Copies get stolen."},
+    {who:'courier', text:"Nobody is stealing them now. You're welcome, explorers."},
     {who:'dago', text:"Shhh. ...And my fish photos."},
-    {who:'courier', text:"No rush! Beat the boss again. Beat him twice."},
+    {who:'courier', text:"The ones that got away. All of them, this time."},
     {who:'lobo', text:"Boss is down! I'm coming! Don't touch my save file!"},
-    {who:'courier', text:"The save file. Right. It was like that when I got here."}
+    {who:'courier', text:"I won't. There is nothing left to touch."},
+    {who:'courier', text:"Four monkeys, one disk, no copies. I only brought the bananas."},
+    {who:'courier', text:"One empty disk, delivered. Sign here, please."}
   ]
 };
