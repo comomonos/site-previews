@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="180" height="20" viewBox="0 0 180 20" shape-rendering="crispEdges">
+  <defs>
+    <!-- A little cardboard cousin of the courier's yellow backpack. -->
+    <g id="box">
+      <path fill="#100f24" d="M3 0h14v1h1v13h-1v1H3v-1H2V1h1z"/>
+      <path fill="#a34e32" d="M3 1h14v13H3z"/>
+      <path fill="#df8032" d="M3 2h3v10H3z"/>
+      <path fill="#ffbf3e" d="M6 1h11v12H6z"/>
+      <path fill="#ffe17a" d="M3 1h14v1H3zm3 1h1v10H6z"/>
+      <path fill="#ec8935" d="M9 2h2v11H9zM3 5h14v1H3z"/>
+      <path fill="#fff3ac" d="M9 1h2v3H9zm0 10h2v2H9z"/>
+      <path fill="#fff9ea" d="M12 9h4v3h-4z"/>
+      <path fill="#566183" d="M12 10h2v1h-2zm3 0h1v1h-1z"/>
+    </g>
+    <g id="visor">
+      <use xlink:href="#box"/>
+      <path fill="#743631" d="M3 4h14v5H6V7H3z"/>
+      <path fill="#13192e" d="M6 4h11v4H6z"/>
+    </g>
+    <g id="awake">
+      <use xlink:href="#visor"/>
+      <path fill="#50edce" d="M8 5h2v3H8zm5 0h2v3h-2z"/>
+      <path fill="#fff9ea" d="M8 5h1v1H8zm5 0h1v1h-1z"/>
+    </g>
+    <g id="stand">
+      <path fill="#30456e" d="M6 14h2v5H6zm6 0h2v5h-2z"/>
+      <path fill="#65a4c4" d="M6 15h1v2H6zm6 0h1v2h-1z"/>
+      <path fill="#ea6945" d="M5 18h5v1H5zm6 0h5v1h-5z"/>
+      <path fill="#ffdf94" d="M5 19h5v1H5zm6 0h5v1h-5z"/>
+    </g>
+    <g id="stride">
+      <path fill="#456694" d="M5 14h3v2H5v2H3v-2h2zm7 0h2v2h2v2h-3v-2h-1z"/>
+      <path fill="#ea6945" d="M2 17h3v2H2zm12 1h5v1h-5z"/>
+      <path fill="#ffdf94" d="M1 17h1v2H1zm1 2h4v1H2zm12 0h5v1h-5z"/>
+    </g>
+    <g id="passing">
+      <path fill="#456694" d="M9 14h2v4H9zm3 1h2v2h-2z"/>
+      <path fill="#ea6945" d="M8 18h5v1H8zm5-2h4v1h-4z"/>
+      <path fill="#ffdf94" d="M8 19h5v1H8zm5-2h4v1h-4z"/>
+    </g>
+  </defs>
+  <!-- Sealed, blinking, awake and standing. -->
+  <use xlink:href="#box" y="5"/>
+  <use xlink:href="#visor" x="20" y="5"/>
+  <path fill="#50edce" d="M28 11h2v1h-2zm5 0h2v1h-2z"/>
+  <use xlink:href="#awake" x="40" y="5"/>
+  <use xlink:href="#stand" x="60"/>
+  <use xlink:href="#awake" x="60"/>
+  <!-- Four running poses, with the feet planted on row 19. -->
+  <use xlink:href="#stride" x="80"/>
+  <use xlink:href="#awake" x="80"/>
+  <use xlink:href="#passing" x="100"/>
+  <use xlink:href="#awake" x="100" y="1"/>
+  <use xlink:href="#stride" transform="translate(140) scale(-1 1)"/>
+  <use xlink:href="#awake" x="120"/>
+  <use xlink:href="#passing" transform="translate(160) scale(-1 1)"/>
+  <use xlink:href="#awake" x="140" y="1"/>
+  <!-- A warning glare. -->
+  <use xlink:href="#stand" x="160"/>
+  <use xlink:href="#visor" x="160"/>
+  <path fill="#ff6859" d="M167 5h2v1h2v2h-3V7h-1zm7 0h2v2h-1v1h-3V6h2z"/>
+</svg>

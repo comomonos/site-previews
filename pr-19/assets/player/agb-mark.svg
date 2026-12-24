@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 456 44">
+  <g fill="#e1e1e6" fill-rule="evenodd">
+    <text font-family="Arial, sans-serif" font-weight="900" font-style="italic" font-size="51" textLength="199" lengthAdjust="spacingAndGlyphs" letter-spacing="-3" y="40">GAME BOY</text>
+    <path d="m209 40 20-30h10l20 30h-32l5-8h11l-9-13-14 21Zm49-30h24q18 0 18 15t-18 15h-20l-4-7Zm10 8v14h13q9 0 9-7t-9-7Zm24-8h12l13 20 13-20h11l-20 30h-9Zm34 30 20-30h9l20 30h-32l5-8h11l-8-13-14 21Zm46-30h9l21 18V10h9v30h-8l-22-18v18h-1l-8-12Z" transform="translate(39 0) scale(.8 1)"/>
+    <path d="M395 10h-13Q369 10 369 25T382 40h13v-8h-12q-6 0-6-7t6-7h12Zm2 0h29v8h-20v3h18v7h-18v4h20v8h-29Z"/>
+  </g>
+</svg>
