@@ -53,7 +53,45 @@ export function planks(seed, tones, lying) {
       put(LIGHT,u+7,knot+2,1,1);
     }
   }
-  wear(.2);
+  for (let i=0; i<5; i++) { // years of dirt and water
+    const u = random()*60, v = random()*50;
+    for (let n=0; n<26; n++) put('rgba(8,6,8,.22)',u+(random()+random()-1)*9,v+(random()+random()-1)*16,2,3);
+  }
+  wear(.34);
+  return art;
+}
+
+/* Steel plates that somebody carried up the tree, with rust below the bolts */
+export function panels() {
+  const {art, rect, plate, crawl, speckle, wear, random} = atelier(64,32,67);
+  for (const x of [0,32]) {
+    plate(x ? '#55565a' : '#5e5f62',x,0,32,32);
+    plate('#46474c',x+4,5,24,20);
+    for (let y=8; y<23; y+=4) {
+      rect(SOOT,x+7,y,18,2);
+      rect(LIGHT,x+7,y+2,18,1);
+    }
+    for (const u of [2,29]) for (const v of [2,28]) {
+      rect('#a8a49c',x+u,v,1,1);
+      crawl('#5c3420',x+u,v+1,7,0,1);
+    }
+  }
+  speckle('#6c4028',50,0,22,64,10);
+  speckle(SOOT,120,0,20,64,12);
+  for (let i=0; i<5; i++) crawl(SOOT,random()*64,random()*10,20,0,1);
+  wear(.3);
+  return art;
+}
+
+/* Worn yellow and black stripes around the hatch */
+export function hazard() {
+  const {art, rect, speckle, wear} = atelier(64,8,29);
+  rect('#1c1a18',0,0,64,8);
+  for (let y=0; y<8; y++) for (let x=-8; x<64; x+=16) rect('#e0a818',x+y,y,8,1);
+  speckle('#3c3830',60);
+  rect(LIGHT,0,0,64,1);
+  rect(SOOT,0,7,64,1);
+  wear(.35);
   return art;
 }
 
@@ -101,7 +139,7 @@ export function metal(color, rust = 40) {
 export function door() {
   const {art, rect, plate, disc, speckle, wear, random} = atelier(36,64,63);
   for (let i=0; i<4; i++) {
-    plate(['#7c3a20','#702f1a','#863f24','#743520'][i],i*9,0,9,64);
+    plate(['#50301f','#46291b','#583624','#4a2c1e'][i],i*9,0,9,64);
     for (let n=0; n<5; n++) rect(SHADE,i*9+2+random()*5,random()*50,1,6+Math.floor(random()*12));
   }
   for (const y of [7,51]) {
@@ -169,10 +207,10 @@ export function sign() {
   const letters = {C:['####','#...','#...','#...','#...','#...','####'], M:['#...#','##.##','#.#.#','#.#.#','#...#','#...#','#...#'],
     N:['#..#','##.#','##.#','#.##','#.##','#..#','#..#'], S:['####','#...','#...','####','...#','...#','####']};
   const fire = ['#fff4b0','#ffe070','#ffc83c','#ffa028','#f87820','#e85020','#c83018'];
-  plate('#c88428',0,0,76,17);
-  rect('#2a1450',2,2,72,13);
-  rect('#44207c',2,2,72,5);
-  const hats = ['#6c9038','#d82c24','#dcb878','#5868a0'];
+  plate('#6c665c',0,0,76,17);
+  rect('#141216',2,2,72,13);
+  rect('#26242a',2,2,72,4);
+  const hats = ['#6c7038','#a82c1c','#b89868','#5c6884'];
   let x = 6;
   [...'CoMoMoNoS'].forEach((letter,i) => {
     if (letter === 'o') {
@@ -227,9 +265,9 @@ export function poster(sky, glow, sun, shape) {
 /* The giant Game Boy, dirty at the bottom and shiny on the left */
 export function handheld() {
   const {art, rect, plate, disc, speckle, wear} = atelier(38,72,4);
-  plate('#6434a0',0,0,38,72);
-  rect('#8c5cd0',1,1,2,70);
-  rect('#4a2480',34,1,3,70);
+  plate('#5c5866',0,0,38,72);
+  rect('#8c8894',1,1,2,70);
+  rect('#3c3844',34,1,3,70);
   plate('#28283c',3,4,32,34);
   ['#d83828','#e8b830','#38a070','#3868b0'].forEach((color,i) => rect(color,5+i*4,40,3,1));
   rect(SOOT,6,51,11,4);
@@ -242,10 +280,11 @@ export function handheld() {
     disc('#c82428',x,y,3);
     rect('#ff8868',x-1,y-2,2,1);
   }
-  for (const x of [12,20]) plate('#3c1c68',x,62,5,2);
-  for (let i=0; i<4; i++) for (let v=0; v<6; v++) rect('#2c1450',27+i*2-Math.floor(v/3),61+v,1,1);
-  speckle(SOOT,40,0,64,38,8);
-  wear(.1);
+  for (const x of [12,20]) plate('#34303c',x,62,5,2);
+  for (let i=0; i<4; i++) for (let v=0; v<6; v++) rect('#1c1820',27+i*2-Math.floor(v/3),61+v,1,1);
+  speckle(SOOT,130,0,52,38,20);
+  speckle('#6c4028',30,0,58,38,14);
+  wear(.28);
   return art;
 }
 
@@ -351,8 +390,8 @@ export function rug(base, mark, trim, round) {
 
 export function curtain() {
   const {art, rect, wear} = atelier(16,40,71);
-  for (let x=0; x<16; x++) rect(['#6c1418','#8c1c1c','#b42c24','#cc4030','#a82420','#7c181a'][x%6],x,0,1,40);
-  for (const y of [34,36]) rect('#d8a038',0,y,16,1);
+  for (let x=0; x<16; x++) rect(['#260c0c','#3c1210','#541a14','#64241a','#481612','#300e0e'][x%6],x,0,1,40);
+  for (const y of [34,36]) rect('#7c5c28',0,y,16,1);
   rect(SOOT,0,0,16,2);
   wear(.12);
   return art;
@@ -376,8 +415,8 @@ export function shaft() {
   rect('#0c1420',0,0,32,48);
   for (let row=0; row<8; row++) for (let i=-1; i<4; i++) {
     const deep = row/7;
-    plate(['#26404c','#2c4c58','#223844'][Math.floor(random()*3)],i*10+row%2*5,row*6,9,5);
-    rect(`rgba(80,240,220,${deep*.45})`,i*10+row%2*5,row*6,9,5);
+    plate(['#34383c','#3c4044','#2c3034'][Math.floor(random()*3)],i*10+row%2*5,row*6,9,5);
+    rect(`rgba(90,220,200,${deep*.4})`,i*10+row%2*5,row*6,9,5);
   }
   rect('rgba(4,2,8,.55)',0,0,32,5);
   return art;
@@ -399,7 +438,7 @@ export function lid() {
 
 export function plaid() {
   const {art, rect, wear} = atelier(32,32,43);
-  rect('#8c2820',0,0,32,32);
+  rect('#54241c',0,0,32,32);
   for (let i=0; i<32; i+=8) {
     rect('rgba(20,20,50,.45)',i,0,4,32);
     rect('rgba(20,20,50,.45)',0,i,32,4);

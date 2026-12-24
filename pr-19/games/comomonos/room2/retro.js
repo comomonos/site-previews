@@ -75,7 +75,7 @@ export function findMiddles(geometry, keep = () => false) {
   geometry.setAttribute('middle',new THREE.BufferAttribute(middle,2));
 }
 
-/* `grade` changes the colours of the map.
+/* `grade` draws the map in its own way. It gets the texture node.
    light: 'baked' reads the corner light of bakeLight(), 'tint' takes one light for the whole object from
    material.tint, and 'none' glows. */
 export function retro({map, color = '#ffffff', light = 'baked', cut = false, warp = true, fogged = true, plainFaces = false, sortFaces = false, grade} = {}) {
@@ -97,7 +97,7 @@ export function retro({map, color = '#ffffff', light = 'baked', cut = false, war
   let rgb = varying(corner), alpha = float(1);
   if (map) {
     const texel = texture(map,plainFaces ? mix(warped,attribute('middle','vec2'),pc) : warp ? warped : uv());
-    const sample = grade ? vec4(grade(texel.rgb),1) : texel;
+    const sample = grade ? vec4(grade(texel),1) : texel;
     material.image = sample;
     material.source = texel;
     rgb = rgb.mul(sample.rgb);
@@ -162,10 +162,18 @@ export function bakeLight(scene, lights, ambient) {
 
 const VGA = ['#ffffff','#7086ff','#4a62ff','#5f7ad0','#5a90c8','#46d8d0','#5fe08a','#f0e44a','#ffc23a','#ff8a3a','#ff4a3a',
   '#ff5a8a','#b06aff','#8f7fd8','#e0a884','#a8745a'];
-/* 16 ramps of 16 shades, like the palettes that artists built for VGA cards. Returns the nearest shade for each colour of
+/* 16 ramps of 16 shades, like the palettes that artists built for VGA cards. A ramp is one colour, or a list of colours from
+   dark to light that follows black. Returns the nearest shade for each colour of
    a cube with 32 steps on each side. */
 export function palette(ramps) {
   const shades = ramps.flatMap(ramp => {
+    if (Array.isArray(ramp)) {
+      const stops = ['#000000',...ramp].map(stop => new THREE.Color().setStyle(stop,THREE.LinearSRGBColorSpace));
+      return Array.from({length:16},(_,i) => {
+        const at = i/15*(stops.length-1), from = Math.min(stops.length-2,Math.floor(at));
+        return stops[from].clone().lerp(stops[from+1],at-from).toArray().map(value => value*255);
+      });
+    }
     const color = new THREE.Color().setStyle(ramp,THREE.LinearSRGBColorSpace);
     return Array.from({length:16},(_,i) => {
       const dark = Math.min(1,i/11), light = Math.max(0,i-11)/6;
