@@ -458,16 +458,16 @@ async function start() {
     goal.position.copy(target).addScaledVector(direction,Math.max(4,distance));
     goal.lookAt(target);
   }
-  const picture = createPicture(renderer,scene,camera);
+  const picture = createPicture(renderer,scene,camera,speech.page);
   let pixel, lastFrame;
   function resize() {
     pixel = null;
     lastFrame = -1;
     setResolution();
-    speech.resize();
+    if (pc.value) speech.resize();
   }
   addEventListener('resize',resize);
-  setStyle(['psx','console'].includes(options.get('style')));
+  setStyle(options.get('style') !== 'pc');
   /* Open the 4:3 picture out to the full window on the way to a device. In portrait, give the room
      320 lines and keep the width of the phone. The PC keeps its tall VGA pixels. */
   function setResolution() {
@@ -498,7 +498,10 @@ async function start() {
       // Limit the cost on high-density screens. Only the glass needs more pixels than the native image.
       const ratio = Math.min(devicePixelRatio,6*lines/height);
       renderer.setDrawingBufferSize(Math.round(width*ratio),Math.round(height*ratio),1);
-      picture.resize(Math.round(lines*camera.aspect),lines,true);
+      const columns = Math.round(lines*camera.aspect);
+      picture.resize(columns,lines,true);
+      const clearance = Math.ceil((back.getBoundingClientRect().bottom+4)*lines/height);
+      speech.resize(columns,lines,clearance);
     } else {
       renderer.setDrawingBufferSize(width,pc.value && next > 1 ? height/1.2 : height,next < 0 ? Math.min(2,devicePixelRatio) : 1/next);
       picture.resize(view.width,view.height,false);
@@ -690,7 +693,6 @@ async function start() {
   picture.render(); // Compiles the shaders while the old screen still covers the canvas.
   dos.report('BOSS.EXE','awake');
   dos.print('');
-  dos.print('V switches PC / PSX graphics.');
   dos.print('Starting Room 2. Mind the ladder.',300);
   await dos.finish();
   if (dos.switchVideo) toggleStyle();

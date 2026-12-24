@@ -220,16 +220,19 @@ function tube(frame, density) {
   return vec4(light.mul(beam).mul(mask).mul(vignette).mul(rim).mul(coverage),1);
 }
 
-export function createPicture(renderer, scene, camera) {
+export function createPicture(renderer, scene, camera, speech) {
   // Light and dither the native-sized frame before the tube draws it at display resolution.
   const frame = new THREE.RenderTarget(1,1,{type:renderer.getOutputBufferType()});
   const raster = new THREE.RenderTarget(1,1,{depthBuffer:false});
-  const density = uniform(1);
+  const density = uniform(1), curved = uniform(0);
   const display = new THREE.RenderPipeline(renderer,tube(raster.texture,density));
   display.outputColorTransform = false;
   const pipeline = new THREE.RenderPipeline(renderer);
   pipeline.outputColorTransform = false;
-  const picture = renderOutput(texture(frame.texture,screenUV)).rgb.mul(fade);
+  const room = texture(frame.texture,screenUV);
+  // Blend the dialogue on the native grid before colour reduction and the curved beam.
+  const letters = texture(speech,screenUV.mul(grid).mul(2).div(speech.image.width));
+  const picture = renderOutput(mix(room,letters,letters.a.mul(curved))).rgb.mul(fade);
   // The GPU's signed 4×4 dither is two checkerboards and alternating rows.
   // -4  0 -3  1
   //  2 -2  3 -1
@@ -242,10 +245,9 @@ export function createPicture(renderer, scene, camera) {
   table ||= palette();
   const indexed = texture3D(table,picture.clamp(0,1).mul(31/32).add(.5/32)).rgb;
   pipeline.outputNode = vec4(mix(mix(reduced,indexed,pc),picture,step(.5,crisp)),1);
-  let curved;
   return {
     resize(width,height,crt) {
-      curved = crt;
+      curved.value = crt ? 1 : 0;
       grid.value.set(width/2,height/2);
       frame.setSize(width,height);
       if (crt) {
@@ -256,9 +258,9 @@ export function createPicture(renderer, scene, camera) {
     render() {
       renderer.setRenderTarget(frame);
       renderer.render(scene,camera);
-      renderer.setRenderTarget(curved ? raster : null);
+      renderer.setRenderTarget(curved.value ? raster : null);
       pipeline.render();
-      if (curved) {
+      if (curved.value) {
         renderer.setRenderTarget(null);
         display.render();
       }

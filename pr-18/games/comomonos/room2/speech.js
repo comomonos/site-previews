@@ -1,4 +1,5 @@
 import { HEIGHT, measure, write } from './letters.js';
+import { canvas, texture } from './pixels.js';
 
 const LINE = HEIGHT+2, FOOT = 12;
 const TOGETHER = 50; // Short sentences appear together up to this number of letters.
@@ -13,16 +14,21 @@ const ramp = color => COURIER.map((_,row) => {
 });
 const RAMPS = Object.fromEntries(Object.entries(TROOP).map(([who,color]) => [who,ramp(color)]));
 
-/* What the courier says, at the bottom of the picture without a box, as in the adventures of 1992. A voice from the room
-   above appears at the top. The text has its own canvas with finer pixels than the room. */
+/* The PC uses a finer overlay. The PSX draws into a single texture page large enough for both
+   orientations, with one texel per room pixel. Only upload it when a line changes or reflows. */
 export function createSpeech(screen, announce) {
-  const ctx = screen.getContext('2d');
+  const page = texture(canvas(320,320));
+  page.flipY = false; // Screen coordinates start at the top, like the lettering canvas.
+  let width, height, topMargin;
   let queue = [], line = null, age = 0;
 
   function draw() {
-    ctx.clearRect(0,0,screen.width,screen.height);
+    const target = screen.hidden ? page.image : screen;
+    const ctx = target.getContext('2d');
+    ctx.clearRect(0,0,target.width,target.height);
+    if (screen.hidden) page.needsUpdate = true;
     if (!line) return;
-    const limit = Math.min(300,screen.width-24), words = line.text.split(' ');
+    const limit = Math.min(300,width-24), words = line.text.split(' ');
     const wrap = width => {
       const rows = [''];
       for (const word of words) {
@@ -34,12 +40,11 @@ export function createSpeech(screen, announce) {
     };
     // The narrowest width with the same number of rows, so that no word stays alone.
     const count = wrap(limit).length;
-    let width = limit;
-    while (width > 40 && wrap(width-4).length === count && wrap(width-4).every(row => measure(row) <= limit)) width -= 4;
-    const rows = wrap(width), above = line.who in RAMPS, colors = RAMPS[line.who] || COURIER;
-    // Below the button in the corner on a narrow screen
-    const top = above ? (screen.width < 260 ? 36 : FOOT) : screen.height-FOOT-rows.length*LINE;
-    const each = paint => rows.forEach((row,i) => write(row,Math.round((screen.width-measure(row))/2),top+i*LINE,paint));
+    let span = limit;
+    while (span > 40 && wrap(span-4).length === count && wrap(span-4).every(row => measure(row) <= limit)) span -= 4;
+    const rows = wrap(span), above = line.who in RAMPS, colors = RAMPS[line.who] || COURIER;
+    const top = above ? topMargin : height-FOOT-rows.length*LINE;
+    const each = paint => rows.forEach((row,i) => write(row,Math.round((width-measure(row))/2),top+i*LINE,paint));
     ctx.fillStyle = '#08060f';
     each((x,y) => ctx.fillRect(x-1,y-1,3,4)); // the outline and a shadow below
     each((x,y,row) => {
@@ -55,6 +60,7 @@ export function createSpeech(screen, announce) {
     draw();
   }
   return {
+    page,
     get busy() { return !!line; },
     get talking() { return !!line && line.who === 'courier' && age < line.talk; },
     get speaker() { return line?.who; },
@@ -75,13 +81,21 @@ export function createSpeech(screen, announce) {
       line = null;
       draw();
     },
-    resize() {
-      const ratio = devicePixelRatio || 1;
-      const scale = Math.max(1,Math.round(Math.min(innerHeight/330,innerWidth/190)*ratio))/ratio;
-      screen.width = Math.floor(innerWidth/scale);
-      screen.height = Math.floor(innerHeight/scale);
-      screen.style.width = screen.width*scale + 'px';
-      screen.style.height = screen.height*scale + 'px';
+    resize(columns, lines, clearance) {
+      screen.hidden = !!columns;
+      if (screen.hidden) {
+        width = columns;
+        height = lines;
+        topMargin = Math.max(FOOT,clearance);
+      } else {
+        const ratio = devicePixelRatio || 1;
+        const scale = Math.max(1,Math.round(Math.min(innerHeight/330,innerWidth/190)*ratio))/ratio;
+        width = screen.width = Math.floor(innerWidth/scale);
+        height = screen.height = Math.floor(innerHeight/scale);
+        topMargin = width < 260 ? 36 : FOOT;
+        screen.style.width = width*scale + 'px';
+        screen.style.height = height*scale + 'px';
+      }
       draw();
     },
     update(dt) {

@@ -70,7 +70,7 @@ function close() {
 }
 function skip(event) {
   if (event.ctrlKey || event.altKey || event.metaKey || event.key === 'Tab') return;
-  // The graphics shortcut is printed before the room has taken over the keyboard.
+  // Keep a mode change requested while the room is loading.
   if (event.code === 'KeyV' && !event.repeat) dos.switchVideo = !dos.switchVideo;
   event.preventDefault();
   event.stopPropagation();
