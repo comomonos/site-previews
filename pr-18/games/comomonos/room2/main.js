@@ -18,7 +18,6 @@ const RADIUS = 10;    // of the courier
 const REACH = 80;     // distance at which a key press uses a thing
 
 const view = document.querySelector('#view');
-const video = document.querySelector('#video');
 const back = document.querySelector('#back');
 const status = document.querySelector('#status');
 const things = document.querySelector('#things');
@@ -150,7 +149,6 @@ async function start() {
     sound.quiet(true);
     document.activeElement?.blur();
     active = item;
-    video.hidden = true;
     input.clear();
     armed = false;
     const thing = interactive.at(item === computer ? -2 : consoles.indexOf(item));
@@ -201,7 +199,6 @@ async function start() {
       request++;
     }
     active = null;
-    video.hidden = false;
     walk = null;
     input.clear();
     armed = false;
@@ -289,17 +286,12 @@ async function start() {
   function setStyle(psx) {
     pc.value = psx ? 0 : 1;
     room.setStyle(psx);
-    video.setAttribute('aria-pressed',String(psx));
     for (const item of consoles) item.setStyle(psx);
     resize();
   }
   function toggleStyle() {
     if (!active && !leaving) setStyle(!!pc.value);
   }
-  video.addEventListener('click',() => {
-    toggleStyle();
-    video.blur();
-  });
 
   // Pointers: a tap uses a thing or walks, a drag turns the camera, and fingers press the buttons of an open console.
   const raycaster = new THREE.Raycaster(), ground = new THREE.Plane(new THREE.Vector3(0,1,0),0);
@@ -696,7 +688,6 @@ async function start() {
   dos.print('Starting Room 2. Mind the ladder.',300);
   await dos.finish();
   if (dos.switchVideo) toggleStyle();
-  video.hidden = false;
   clock.last = performance.now();
   renderer.setAnimationLoop(tick);
 }
