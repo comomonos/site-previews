@@ -1,6 +1,6 @@
 /* Recorded dialogue and the short sounds of an old sound chip share the player's volume. */
 export function createSound() {
-  let context, out, hum, noise;
+  let context, out, upstairs, hum, noise;
   function burst({at = 0, length = .1, volume = .2, low = 100, high = 2000, type = 'bandpass'}) {
     const source = context.createBufferSource(), filter = context.createBiquadFilter(), gain = context.createGain();
     const time = context.currentTime+at;
@@ -52,6 +52,14 @@ export function createSound() {
       if (context) return;
       context = audio;
       out = output;
+      // The wooden floor takes the edge off the voices upstairs. The courier is in the room with us.
+      upstairs = context.createBiquadFilter();
+      upstairs.type = 'lowpass';
+      upstairs.frequency.value = 1350;
+      upstairs.Q.value = -3;
+      const distance = context.createGain();
+      distance.gain.value = .78;
+      upstairs.connect(distance).connect(out);
       // 8 kHz noise keeps the grain of old samples.
       noise = context.createBuffer(1,8000,8000);
       const data = noise.getChannelData(0);
@@ -71,7 +79,7 @@ export function createSound() {
       hum.connect(filter).connect(out);
     },
     play(name, ...options) { if (context?.state === 'running') sounds[name](...options); },
-    voice(clip) {
+    voice(clip, above) {
       if (!clip || context?.state !== 'running' || !out.gain.value) return;
       const request = new AbortController();
       const requested = context.currentTime;
@@ -84,7 +92,7 @@ export function createSound() {
         if (request.signal.aborted || context.currentTime-requested > 1) return;
         source = context.createBufferSource();
         source.buffer = buffer;
-        source.connect(out);
+        source.connect(above ? upstairs : out);
         start = context.currentTime;
         source.start();
       }

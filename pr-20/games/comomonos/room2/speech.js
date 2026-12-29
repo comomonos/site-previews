@@ -41,7 +41,7 @@ export function createSpeech(announce, sound) {
     let span = limit;
     while (span > 40 && wrap(span-4).length === count && wrap(span-4).every(row => measure(row) <= limit)) span -= 4;
     const rows = wrap(span), above = line.who in RAMPS, colors = RAMPS[line.who] || COURIER;
-    const top = above ? topMargin : height-FOOT-rows.length*LINE;
+    const top = above && topMargin !== null ? topMargin : height-FOOT-rows.length*LINE;
     const each = paint => rows.forEach((row,i) => write(row,Math.round((width-measure(row))/2),top+i*LINE,paint));
     ctx.fillStyle = '#08060f';
     each((x,y) => ctx.fillRect(x-1,y-1,3,4)); // the outline and a shadow below
@@ -61,7 +61,7 @@ export function createSpeech(announce, sound) {
     voice?.stop();
     const next = queue.shift();
     if (next) {
-      voice = sound.voice(next.clip);
+      voice = sound.voice(next.clip,next.who in TROOP);
       show(next);
     } else {
       voice = line = null;
@@ -81,11 +81,11 @@ export function createSpeech(announce, sound) {
       queue = [];
       if (line) advance();
     },
-    /* The size of the picture in pixels, and the first free row below the button in the corner */
-    resize(columns, lines, clearance) {
+    resize(columns, lines, clearance, closeUp) {
       width = columns;
       height = lines;
-      topMargin = Math.max(FOOT,clearance);
+      // In landscape close-ups leave the top clear for the monkeys' faces and the DOS prompt.
+      topMargin = closeUp && columns > lines ? null : Math.max(FOOT,clearance);
       draw();
     },
     update(dt) {

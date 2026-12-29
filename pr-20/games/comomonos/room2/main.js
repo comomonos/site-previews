@@ -117,7 +117,8 @@ async function start() {
     interactive.at(-1).item = room.watch;
   }
   addThing('Switch the lights',new THREE.Vector3(room.lever.x,0,room.lever.z-32),[24,34,14],room.lever,0,() => sound.play('click',room.switchLamps()));
-  const computer = createComputer(room.desk,SCALE,(...options) => sound.play('beep',...options),text => { caption.textContent = text; });
+  const terminal = document.querySelector('#terminal');
+  const computer = createComputer(room.desk,SCALE,(...options) => sound.play('beep',...options),text => { terminal.textContent = text; });
   {
     const {x, y, z} = computer.body.getWorldPosition(new THREE.Vector3());
     addThing('Use the PC',new THREE.Vector3(x,0,z-34),[62,50,34],new THREE.Vector3(x,y,z+12),0,() => open(computer));
@@ -158,12 +159,14 @@ async function start() {
       return;
     }
     speech.stop();
+    caught = false;
     skipIntro();
     wakeAudio();
     sound.play('open');
     sound.quiet(true);
     document.activeElement?.blur();
     active = item;
+    if (item === room.watch) chatter = .5;
     input.clear();
     armed = false;
     walk = {to:interactive.find(thing => thing.item === item).spot, stuck:0};
@@ -190,20 +193,31 @@ async function start() {
       status.textContent = 'Could not load ' + game.title + '.';
     });
   }
-  /* Lobo wants to play on the PC as soon as it is broken. */
+  // The format scene can start at the volume label prompt and continue as the player steps away.
+  let caught = false;
   function confess() {
-    if (active || leaving || computer.disk.told) return;
-    computer.disk.told = true;
+    if (caught || !computer.disk.formatted || computer.disk.told) return;
     speech.play(lines.formatted);
     caught = true;
   }
-  let caught = false; // while the troop shouts
+  let chatter = 0, lastMonkey;
+  function overhear(dt) {
+    if (speech.busy || document.hidden) return;
+    chatter -= dt;
+    if (chatter > 0) return;
+    const choices = lines.upstairs.filter(line => line.who !== lastMonkey);
+    const next = choices[Math.floor(Math.random()*choices.length)];
+    speech.play([next]);
+    lastMonkey = next.who;
+    chatter = 3+Math.random()*5;
+  }
   function close() {
     if (!active) return;
     left = loaded === active;
     active.press(new Set());
     active.stand?.();
-    if (active === computer && computer.disk.formatted && !computer.disk.told) setTimeout(confess,1500);
+    if (active === computer) confess();
+    if (active === room.watch) speech.stop();
     machine?.flush();
     if (!active.sit && loaded !== active) {
       abort?.abort();
@@ -283,6 +297,7 @@ async function start() {
   function leave() {
     if (leaving || active) return;
     speech.stop();
+    caught = false;
     skipIntro();
     try { sessionStorage.setItem('room2/left','1'); } catch { /* The website then opens without the effect. */ }
     if (calm.matches) return location.assign(back.href);
@@ -499,18 +514,22 @@ async function start() {
       pixel = next;
       view.style.imageRendering = next === 0 || (vga && next > 0) ? 'auto' : 'pixelated';
       const tall = vga ? 1.2 : 1; // The pixels of 320 x 200 on a 4:3 monitor were taller than wide.
+      // The PC and the camera fill the window, but their captions still fit one 320-pixel texture.
+      const scale = Math.max(width,height)/320;
+      const columns = next === 0 ? Math.round(lines*camera.aspect*tall) : Math.round(width/scale);
+      const rows = next === 0 ? lines : Math.round(height/scale);
+      const clearance = Math.ceil((back.getBoundingClientRect().bottom+4-(innerHeight-height)/2)*rows/height);
+      speech.resize(columns,rows,clearance,next !== 0);
+      picture.captionSize.set(columns,rows);
       if (next === 0 || (vga && next > 0)) {
         // Limit the cost on high-density screens. Only the glass needs more pixels than the native image.
         const ratio = Math.min(devicePixelRatio,(vga ? 7 : 6)*lines/roomHeight);
         renderer.setDrawingBufferSize(Math.round(canvasWidth*ratio),Math.round(canvasHeight*ratio),1);
       }
       if (next === 0) {
-        const columns = Math.round(lines*camera.aspect*tall);
         picture.resize(columns,lines,vga ? 'monitor' : 'tv');
-        const clearance = Math.ceil((back.getBoundingClientRect().bottom+4-(innerHeight-height)/2)*lines/height);
-        speech.resize(columns,lines,clearance);
       } else if (vga && next > 0) {
-        picture.resize(Math.round(width/next),Math.round(height/next/tall),'monitor',false);
+        picture.resize(Math.round(width/next),Math.round(height/next/tall),'monitor');
       } else {
         renderer.setDrawingBufferSize(width,height,next < 0 ? Math.min(2,devicePixelRatio) : 1/next);
         picture.resize(view.width,view.height);
@@ -633,7 +652,10 @@ async function start() {
       else if (clock.time-idleSince > 16) remark('idle',lines.idle,16);
     }
     if (active && !walk) mode = 'use';
-    if (caught && !speech.busy) caught = false;
+    if (active === last && travel === 1) {
+      if (active === computer) confess();
+      if (active === room.watch) overhear(dt);
+    }
     // He looks up at the hatch, where the voice comes from.
     if (caught && mode === 'idle' && speech.busy && speech.speaker !== 'courier') turn(Math.atan2(room.ladder.x-position.x,room.ladder.z-position.z),dt*.6);
     const stepped = courier.animate(dt,mode,clock.time,active || leaving ? null : caught ? hatch : thingNear?.hit.position,speech.talking);
@@ -696,6 +718,10 @@ async function start() {
     fade.value = leaving ? Math.max(0,Math.min(1,Math.ceil((2-leaving.time)*10)/8)) : intro ? Math.min(1,Math.floor(intro.time*12)/8) : 1;
     computer.update(clock.time);
     speech.update(dt);
+    if (caught && !speech.busy) {
+      computer.disk.told = true;
+      caught = false;
+    }
     // Two pictures per courier pose. Keep input, camera travel and the emulator at their usual rates.
     const frame = Math.floor(clock.time*30);
     if (pixel !== 0 || frame !== lastFrame) {
