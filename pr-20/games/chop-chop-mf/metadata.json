@@ -1,0 +1,23 @@
+{
+  "title": "Chop Chop MF!",
+  "section": "experiments",
+  "order": 17,
+  "device": "advance",
+  "rom": "chopchopmf.gba",
+  "cover": "cover.png",
+  "warning": "18+, strong violence, gore and flashing lights",
+  "instructions": "instructions.html",
+  "color": "#7a1418",
+  "theme": {
+    "paper": "#14121c",
+    "ink": "#f2eee6",
+    "accent": "#f0b040",
+    "trim": "#3a1218",
+    "border": "#a02828",
+    "shade": "#0a080ed4",
+    "toolbar": "#f2eee6",
+    "highlight": "#ffc45c",
+    "button": "#f0b040",
+    "button-ink": "#1c0a0c"
+  }
+}
