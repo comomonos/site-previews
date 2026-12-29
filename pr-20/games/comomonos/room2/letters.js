@@ -1,7 +1,6 @@
 /* A serif font for the lines, drawn for Room 2 in the manner of the adventures of 1992. Each letter has the row where it
    starts and its rows. Capitals take rows 0 to 8, small letters start at row 3, and rows 9 to 11 are below the line. */
-export const HEIGHT = 12, SPACE = 4;
-const drawings = `
+export const regular = font(12,4,`
 A 0 ....#.... ....#.... ...###... ...###... ..#.##... ..#####.. .#...##.. .#...##.. ###.#####
 B 0 ######. .##..## .##..## .##..## .#####. .##..## .##..## .##..## ######.
 C 0 ..####.# .##..### ##....## ##.....# ##...... ##...... ##.....# .##...#. ..####..
@@ -76,23 +75,87 @@ z 3 ###### #..##. ..##.. .##... ##...# ######
 < 2 ....# ..##. ##... ..##. ....#
 > 2 #.... .##.. ...## .##.. #....
 ( 0 ..# .#. ##. ##. ##. ##. ##. .#. ..#
-) 0 #.. .#. .## .## .## .## .## .#. #..`;
+) 0 #.. .#. .## .## .## .## .## .#. #..`);
 
-const letters = new Map(drawings.trim().split('\n').map(line => {
-  const [letter, top, ...rows] = line.split(' ');
-  return [letter,{top:Number(top), rows, width:rows[0].length}];
-}));
-const find = letter => letters.get(letter) || letters.get('?');
+// The voices upstairs. Draw the smaller letters on the same grid so no stroke loses a pixel.
+export const small = font(9,3,`
+A 0 ..#.. .#.#. #...# #...# ##### #...# #...#
+B 0 ####. .#..# .#..# .###. .#..# .#..# ####.
+C 0 .#### #...# #.... #.... #.... #...# .###.
+D 0 ####. .#..# .#..# .#..# .#..# .#..# ####.
+E 0 ##### .#..# .#... .###. .#... .#..# #####
+F 0 ##### .#..# .#... .###. .#... .#... ###..
+G 0 .###. #...# #.... #.### #...# #...# .###.
+H 0 #...# #...# #...# ##### #...# #...# #...#
+I 0 ### .#. .#. .#. .#. .#. ###
+J 0 ..### ...#. ...#. ...#. ...#. #..#. .##..
+K 0 #...# #..#. #.#.. ##... #.#.. #..#. #...#
+L 0 ###.. .#... .#... .#... .#... .#..# #####
+M 0 #...# ##.## #.#.# #.#.# #...# #...# #...#
+N 0 #...# ##..# ##..# #.#.# #..## #..## #...#
+O 0 .###. #...# #...# #...# #...# #...# .###.
+P 0 ####. .#..# .#..# .###. .#... .#... ###..
+Q 0 .###. #...# #...# #...# #.#.# #..#. .##.# ....#
+R 0 ####. .#..# .#..# .###. .#.#. .#..# ##..#
+S 0 .#### #...# #.... .###. ....# #...# ####.
+T 0 ##### #.#.# ..#.. ..#.. ..#.. ..#.. .###.
+U 0 #...# #...# #...# #...# #...# #...# .###.
+V 0 #...# #...# #...# #...# .#.#. .#.#. ..#..
+W 0 #.....# #.....# #..#..# #..#..# .#.#.#. .#.#.#. .##.##.
+X 0 #...# #...# .#.#. ..#.. .#.#. #...# #...#
+Y 0 #...# #...# .#.#. ..#.. ..#.. ..#.. .###.
+Z 0 ##### ....# ...#. ..#.. .#... #.... #####
+a 2 .##. ...# .### #..# .###
+b 0 #... #... ###. #..# #..# #..# ###.
+c 2 .### #... #... #... .###
+d 0 ...# ...# .### #..# #..# #..# .###
+e 2 .##. #..# #### #... .###
+f 0 ..## .#.. ###. .#.. .#.. .#.. ###.
+g 2 .### #..# #..# #..# .### ...# ###.
+h 0 #... #... ###. #..# #..# #..# #..#
+i 0 .#. ... ##. .#. .#. .#. ###
+j 0 ..# ... .## ..# ..# ..# ..# #.# .#.
+k 0 #... #... #..# #.#. ##.. #.#. #..#
+l 0 ##. .#. .#. .#. .#. .#. ###
+m 2 ####. #.#.# #.#.# #.#.# #.#.#
+n 2 ###. #..# #..# #..# #..#
+o 2 .##. #..# #..# #..# .##.
+p 2 ###. #..# #..# #..# ###. #... #...
+q 2 .### #..# #..# #..# .### ...# ...#
+r 2 #.## ##.. #... #... #...
+s 2 .### #... .##. ...# ###.
+t 1 .#.. ###. .#.. .#.. .#.. ..##
+u 2 #..# #..# #..# #..# .###
+v 2 #...# #...# #...# .#.#. ..#..
+w 2 #...# #...# #.#.# #.#.# .#.#.
+x 2 #...# .#.#. ..#.. .#.#. #...#
+y 2 #..# #..# #..# #..# .### ...# ###.
+z 2 #### ...# .##. #... ####
+. 6 #
+, 6 .# #.
+' 0 # #
+! 0 # # # # # . #
+? 0 .###. #...# ....# ...#. ..#.. ..... ..#..
+< 1 ..# .#. #.. .#. ..#
+> 1 #.. .#. ..# .#. #..`);
 
-export function measure(text) {
-  return [...text].reduce((sum,letter) => sum+(letter === ' ' ? SPACE : find(letter).width+1),0);
-}
-/* Calls paint(x, y, row) for every pixel. */
-export function write(text, x, y, paint) {
-  for (const letter of text) {
-    if (letter === ' ') { x += SPACE; continue; }
-    const {top, rows, width} = find(letter);
-    rows.forEach((row,j) => [...row].forEach((dot,i) => { if (dot === '#') paint(x+i,y+top+j,top+j); }));
-    x += width+1;
+function font(height, space, drawings) {
+  const letters = new Map(drawings.trim().split('\n').map(line => {
+    const [letter, top, ...rows] = line.split(' ');
+    return [letter,{top:Number(top), rows, width:rows[0].length}];
+  }));
+  const find = letter => letters.get(letter) || letters.get('?');
+  function measure(text) {
+    return [...text].reduce((sum,letter) => sum+(letter === ' ' ? space : find(letter).width+1),0);
   }
+  /* Calls paint(x, y, row) for every pixel. */
+  function write(text, x, y, paint) {
+    for (const letter of text) {
+      if (letter === ' ') { x += space; continue; }
+      const {top, rows, width} = find(letter);
+      rows.forEach((row,j) => [...row].forEach((dot,i) => { if (dot === '#') paint(x+i,y+top+j,top+j); }));
+      x += width+1;
+    }
+  }
+  return {height, measure, write};
 }

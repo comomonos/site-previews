@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { CAMERA, createCabin } from './cabin.js';
+import { canvas, texture } from './pixels.js';
 import { palette, retro } from './retro.js';
 
 const { dFdy, dot, float, floor, fract, mix, mod, sRGBTransferEOTF, sRGBTransferOETF, screenCoordinate, sin, smoothstep, texture3D, uniform, uv, vec2, vec3 } = THREE.TSL;
@@ -20,6 +21,8 @@ const PITCH = .5, SPREAD = .38; // how far the camera looks down, and how far it
 export function createWatch(scene, scale) {
   const film = new THREE.RenderTarget(PICTURE.width,PICTURE.height,{type:THREE.HalfFloatType, generateMipmaps:true,
     magFilter:THREE.NearestFilter, minFilter:THREE.LinearMipmapLinearFilter});
+  const captions = texture(canvas(PICTURE.width,PICTURE.height));
+  captions.flipY = false;
   const eye = new THREE.PerspectiveCamera(73,4/3,4,900), cabin = createCabin();
   eye.position.copy(CAMERA);
   const box = (w, h, d, color) => new THREE.Mesh(new THREE.BoxGeometry(w,h,d),retro({color}));
@@ -36,7 +39,9 @@ export function createWatch(scene, scale) {
     const shake = sin(at.y.mul(900).add(clock.mul(60))).mul(.0035).mul(tear);
     const spot = vec2(at.x.add(shake),at.y), miss = float(.8/PICTURE.width);
     const red = indexed(image.sample(spot.add(vec2(miss,0))).rgb).r, blue = indexed(image.sample(spot.sub(vec2(miss,0))).rgb).b;
-    const sharp = vec3(red,indexed(image.sample(spot).rgb).g,blue);
+    // The monitor adds lettering after the cable splits the colours, before the beam draws the picture.
+    const letters = THREE.TSL.texture(captions,spot);
+    const sharp = mix(vec3(red,indexed(image.sample(spot).rgb).g,blue),letters.rgb,letters.a);
     const glow = image.sample(spot).level(3).rgb;
     const near = smoothstep(.45,.25,dFdy(at.y).abs().mul(PICTURE.height)); // rows of the picture in one pixel of the display
     const row = fract(at.y.mul(PICTURE.height)).mul(2).sub(1), beam = float(1).sub(row.mul(row).mul(.6).mul(near));
@@ -86,7 +91,7 @@ export function createWatch(scene, scale) {
   }
 
   return {
-    monitor, group:monitor, body, game:{title:'the camera'}, width, height,
+    monitor, group:monitor, body, captions, game:{title:'the camera'}, width, height,
     margin:1, // The picture fills the height of the window.
     screen:[0,0,width,height], touch:[0,0,width,height],
     buttons:{pad:{rect:[0,0,width,height]}}, // A finger or the mouse turns the camera to its side of the picture.

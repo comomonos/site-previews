@@ -1,7 +1,7 @@
-import { HEIGHT, measure, write } from './letters.js';
+import { regular, small } from './letters.js';
 import { canvas, texture } from './pixels.js';
 
-const LINE = HEIGHT+2, FOOT = 12;
+const FOOT = 12;
 // From the top of the capitals to below the line
 const COURIER = ['#fffbe8','#fff6d2','#ffeeb8','#ffe49c','#fbd680','#f2c468','#e6b054','#d89c46','#c8883c','#b87634','#a8662e','#985828'];
 // The voices from the room above, with their colours from room.commo
@@ -13,20 +13,26 @@ const ramp = color => COURIER.map((_,row) => {
 });
 const RAMPS = Object.fromEntries(Object.entries(TROOP).map(([who,color]) => [who,ramp(color)]));
 
-/* Draws into a single texture page large enough for every orientation, with one texel per room pixel. Only upload it
-   when a line changes or reflows. */
+/* Draw on the room grid or directly on the security monitor. Only upload when a line changes or reflows. */
 export function createSpeech(announce, sound) {
   const page = texture(canvas(320,320));
   page.flipY = false; // Screen coordinates start at the top, like the lettering canvas.
-  let width, height, topMargin;
+  let columns, rows, topMargin, monitor;
   let queue = [], line = null, voice, age = 0;
 
   function draw() {
-    const ctx = page.image.getContext('2d');
-    ctx.clearRect(0,0,page.image.width,page.image.height);
-    page.needsUpdate = true;
+    const target = monitor || page;
+    const ctx = target.image.getContext('2d');
+    ctx.clearRect(0,0,target.image.width,target.image.height);
+    target.needsUpdate = true;
     if (!line) return;
-    const limit = Math.min(300,width-24), words = line.text.split(' ');
+    const width = monitor ? target.image.width : columns, height = monitor ? target.image.height : rows;
+    const above = line.who in RAMPS, colors = RAMPS[line.who] || COURIER;
+    // On a phone the 4:3 camera can have fewer than two display pixels per scanline.
+    const smallTV = monitor && Math.min(innerWidth*.75,innerHeight) < 2*height;
+    const {measure,write,height:ink} = above && !smallTV ? small : regular;
+    const step = ink+2;
+    const limit = monitor ? width-48 : Math.min(300,width-24), words = line.text.split(' ');
     const wrap = width => {
       const rows = [''];
       for (const word of words) {
@@ -40,13 +46,13 @@ export function createSpeech(announce, sound) {
     const count = wrap(limit).length;
     let span = limit;
     while (span > 40 && wrap(span-4).length === count && wrap(span-4).every(row => measure(row) <= limit)) span -= 4;
-    const rows = wrap(span), above = line.who in RAMPS, colors = RAMPS[line.who] || COURIER;
-    const top = above && topMargin !== null ? topMargin : height-FOOT-rows.length*LINE;
-    const each = paint => rows.forEach((row,i) => write(row,Math.round((width-measure(row))/2),top+i*LINE,paint));
+    const wrapped = wrap(span);
+    const top = above && !monitor && topMargin !== null ? topMargin : height-FOOT-wrapped.length*step;
+    const each = paint => wrapped.forEach((row,i) => write(row,Math.round((width-measure(row))/2),top+i*step,paint));
     ctx.fillStyle = '#08060f';
     each((x,y) => ctx.fillRect(x-1,y-1,3,4)); // the outline and a shadow below
     each((x,y,row) => {
-      ctx.fillStyle = colors[row];
+      ctx.fillStyle = colors[Math.round(row*(colors.length-1)/(ink-1))];
       ctx.fillRect(x,y,1,1);
     });
   }
@@ -67,6 +73,7 @@ export function createSpeech(announce, sound) {
       voice = line = null;
       announce('');
       draw();
+      monitor = null;
     }
   }
   return {
@@ -76,16 +83,16 @@ export function createSpeech(announce, sound) {
       return line?.who === 'courier' && (voice?.duration ? voice.elapsed < voice.duration : age < line.talk);
     },
     get speaker() { return line?.who; },
-    play(list) { queue = [...list]; advance(); },
+    play(list, screen) { monitor = screen; queue = [...list]; advance(); },
     stop() {
       queue = [];
       if (line) advance();
     },
-    resize(columns, lines, clearance, closeUp) {
-      width = columns;
-      height = lines;
-      // In landscape close-ups leave the top clear for the monkeys' faces and the DOS prompt.
-      topMargin = closeUp && columns > lines ? null : Math.max(FOOT,clearance);
+    resize(width, height, clearance, closeUp) {
+      columns = width;
+      rows = height;
+      // In landscape close-ups leave the top clear for the DOS prompt.
+      topMargin = closeUp && width > height ? null : Math.max(FOOT,clearance);
       draw();
     },
     update(dt) {

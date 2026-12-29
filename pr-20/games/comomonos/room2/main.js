@@ -212,7 +212,7 @@ async function start() {
     const choices = conversations.filter(scene => scene !== lastConversation);
     lastConversation = choices[Math.floor(Math.random()*choices.length)] || conversations[0];
     conversations.splice(conversations.indexOf(lastConversation),1);
-    speech.play(lastConversation);
+    speech.play(lastConversation,room.watch.captions);
     chatter = 8+Math.random()*6;
   }
   function close() {
@@ -518,7 +518,7 @@ async function start() {
       pixel = next;
       view.style.imageRendering = next === 0 || (vga && next > 0) ? 'auto' : 'pixelated';
       const tall = vga ? 1.2 : 1; // The pixels of 320 x 200 on a 4:3 monitor were taller than wide.
-      // The PC and the camera fill the window, but their captions still fit one 320-pixel texture.
+      // The PC fills the window, but its captions still fit one 320-pixel texture.
       const scale = Math.max(width,height)/320;
       const columns = next === 0 ? Math.round(lines*camera.aspect*tall) : Math.round(width/scale);
       const rows = next === 0 ? lines : Math.round(height/scale);
