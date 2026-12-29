@@ -166,7 +166,10 @@ async function start() {
     sound.quiet(true);
     document.activeElement?.blur();
     active = item;
-    if (item === room.watch) chatter = .5;
+    if (item === room.watch) {
+      conversations = [...lines.upstairs];
+      chatter = .5;
+    }
     input.clear();
     armed = false;
     walk = {to:interactive.find(thing => thing.item === item).spot, stuck:0};
@@ -200,16 +203,17 @@ async function start() {
     speech.play(lines.formatted);
     caught = true;
   }
-  let chatter = 0, lastMonkey;
+  let chatter = 0, conversations, lastConversation;
   function overhear(dt) {
-    if (speech.busy || document.hidden) return;
+    if (speech.busy || document.hidden || !conversations.length) return;
     chatter -= dt;
     if (chatter > 0) return;
-    const choices = lines.upstairs.filter(line => line.who !== lastMonkey);
-    const next = choices[Math.floor(Math.random()*choices.length)];
-    speech.play([next]);
-    lastMonkey = next.who;
-    chatter = 3+Math.random()*5;
+    // Hear each exchange at most once per visit. Reopening the camera starts with a different one.
+    const choices = conversations.filter(scene => scene !== lastConversation);
+    lastConversation = choices[Math.floor(Math.random()*choices.length)] || conversations[0];
+    conversations.splice(conversations.indexOf(lastConversation),1);
+    speech.play(lastConversation);
+    chatter = 8+Math.random()*6;
   }
   function close() {
     if (!active) return;

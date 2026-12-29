@@ -43,20 +43,26 @@ export const lines = {
     courier('idle-2',"It hums. I hum back."),
     courier('idle-3',"I deliver bananas. I don't test games. Officially.")
   ],
-  // Bits of the adventure overheard through the security camera.
+  // Pick a conversation while watching the camera. Keep the replies in order.
   upstairs: [
-    {clip:'samu-4d6b79d2', who:'samu', text:"Not now. I've been chasing this bug since lunch."},
-    {clip:'samu-b0afa7a8', who:'samu', text:"The duck stays. He's senior staff."},
-    {clip:'samu-d5d7fe32', who:'samu', text:"...It worked."},
-    {clip:'kartones-12e2dfd0', who:'kartones', text:"Do not touch it. The cache is finally warm."},
-    {clip:'kartones-d3032030', who:'kartones', text:"I am on an expedition. A secret one."},
-    {clip:'kartones-01ced2db', who:'kartones', text:"Not while the build is red."},
-    {clip:'dago-1c51fba1', who:'dago', text:"Nothing bites."},
-    {clip:'dago-1521802b', who:'dago', text:"I'm not letting go of this rod until something bites."},
-    {clip:'dago-8c0af8ba', who:'dago', text:"It's a broomstick and a shoelace. Don't tell the fish."},
-    {clip:'lobo-51417794', who:'lobo', text:"One second. Boss."},
-    {clip:'lobo-959bdf39', who:'lobo', text:"Wait. Wait wait wait."},
-    {clip:'lobo-ea46d802', who:'lobo', text:"It's region-locked. So am I."}
+    [
+      {clip:'watch-1-samu', who:'samu', text:"Did that camera just move?"},
+      {clip:'watch-2-kartones', who:'kartones', text:"Act natural."},
+      {clip:'watch-3-dago', who:'dago', text:"I'm fishing out of a window."},
+      {clip:'watch-4-lobo', who:'lobo', text:"Yeah. Don't stop. That'd look weird."}
+    ],
+    [
+      {clip:'mouse-1-dago', who:'dago', text:"Got a bite!"},
+      {clip:'mouse-2-samu', who:'samu', text:"Why is my mouse sliding off the desk?"},
+      {clip:'mouse-3-dago', who:'dago', text:"Want me to let it go?"},
+      {clip:'mouse-4-samu', who:'samu', text:"Wait. Drag it a little to the left."}
+    ],
+    [
+      {clip:'map-1-lobo', who:'lobo', text:"Where's the map?"},
+      {clip:'map-2-kartones', who:'kartones', text:"I hid it."},
+      {clip:'map-3-lobo', who:'lobo', text:"Where?"},
+      {clip:'map-4-kartones', who:'kartones', text:"I marked the spot on the map."}
+    ]
   ],
   // After FORMAT C: the troop shouts from the room above. Only the courier knows that the disk is empty.
   formatted: [
