@@ -61,6 +61,7 @@ nav a { padding-block: 10px; }
   position: relative;
   isolation: isolate;
   overflow: hidden;
+  overflow: clip;   /* also for scripts and screen readers that scroll to the balloon */
   display: grid;
   align-items: center;
   min-height: clamp(444px, 33vw, 480px);
