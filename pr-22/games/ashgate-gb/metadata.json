@@ -1,0 +1,24 @@
+{
+  "title": "Ashgate",
+  "section": "experiments",
+  "order": 40,
+  "device": "classic",
+  "rom": "ashgate-gb.gb",
+  "cover": "cover.png",
+  "coverTitle": "Ashgate",
+  "tint": "#c1e385",
+  "motion": "dash",
+  "instructions": "instructions.html",
+  "theme": {
+    "paper": "#10150e",
+    "ink": "#dce5b5",
+    "accent": "#b6d367",
+    "trim": "#232e1a",
+    "border": "#687b43",
+    "shade": "#060c09d6",
+    "toolbar": "#eeffd4",
+    "highlight": "#cff67d",
+    "button": "#b6d367",
+    "button-ink": "#0c1809"
+  }
+}

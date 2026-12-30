@@ -1,0 +1,22 @@
+{
+  "title": "GBACity",
+  "section": "experiments",
+  "order": 20,
+  "device": "advance",
+  "rom": "gbacity.gba",
+  "cover": "cover.png",
+  "instructions": "instructions.html",
+  "color": "#103062",
+  "theme": {
+    "paper": "#103062",
+    "ink": "#ffffff",
+    "accent": "#ffd541",
+    "trim": "#0a1f44",
+    "border": "#3a6ea5",
+    "shade": "#060608d4",
+    "toolbar": "#ffffff",
+    "highlight": "#ffd541",
+    "button": "#ffd541",
+    "button-ink": "#060608"
+  }
+}

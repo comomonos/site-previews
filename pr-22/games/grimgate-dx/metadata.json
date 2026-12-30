@@ -1,0 +1,25 @@
+{
+  "title": "Grimgate DX",
+  "section": "games",
+  "order": 30,
+  "device": "color",
+  "rom": "grimgate-dx.gbc",
+  "cover": "cover.png",
+  "itch": "https://comomonos.itch.io/grimgate-dx",
+  "color": "#9d76c9",
+  "shell": "#6441a0",
+  "motion": "shimmy",
+  "instructions": "instructions.html",
+  "theme": {
+    "paper": "#1c1938",
+    "ink": "#e8a1f7",
+    "accent": "#a670d0",
+    "trim": "#322f4e",
+    "border": "#675898",
+    "shade": "#0c0606cc",
+    "toolbar": "#e8a1f7",
+    "highlight": "#ffffff",
+    "button": "#4c3d7d",
+    "button-ink": "#ffffff"
+  }
+}
