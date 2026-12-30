@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+  <defs>
+    <linearGradient id="edge" x2=".28" y2="1">
+      <stop stop-color="#848486"/>
+      <stop offset=".085" stop-color="#232427"/>
+      <stop offset=".54" stop-color="#121319"/>
+      <stop offset="1" stop-color="#07080e"/>
+    </linearGradient>
+    <linearGradient id="bevel" x2=".38" y2="1">
+      <stop stop-color="#bcbec0"/>
+      <stop offset=".055" stop-color="#5a5c5e"/>
+      <stop offset=".55" stop-color="#414147"/>
+      <stop offset=".97" stop-color="#222329"/>
+      <stop offset="1" stop-color="#090a0d"/>
+    </linearGradient>
+    <radialGradient id="face" cx=".35" cy=".03" r="1">
+      <stop stop-color="#45454a"/>
+      <stop offset=".56" stop-color="#2a2a2f"/>
+      <stop offset=".92" stop-color="#232329"/>
+      <stop offset="1" stop-color="#323238"/>
+    </radialGradient>
+    <linearGradient id="bowl" x2=".28" y2="1">
+      <stop stop-color="#0b0c11"/>
+      <stop offset=".4" stop-color="#17181e"/>
+      <stop offset=".8" stop-color="#313237"/>
+      <stop offset="1" stop-color="#747579"/>
+    </linearGradient>
+    <path id="cross" d="M87 1H153Q161 1 161 9V75Q161 79 165 79H231Q239 79 239 87V153Q239 161 231 161H165Q161 161 161 165V231Q161 239 153 239H87Q79 239 79 231V165Q79 161 75 161H9Q1 161 1 153V87Q1 79 9 79H75Q79 79 79 75V9Q79 1 87 1Z"/>
+  </defs>
+  <use href="#cross" fill="url(#edge)"/>
+  <use href="#cross" fill="url(#bevel)" transform="translate(3 1) scale(.975 .956)"/>
+  <use href="#cross" fill="url(#face)" transform="translate(6 5) scale(.95 .925)"/>
+  <circle cx="120" cy="116" r="26" fill="url(#bowl)" stroke="url(#edge)" stroke-width="2.5"/>
+  <circle cx="120" cy="116" r="18" fill="#09090f" opacity=".22"/>
+</svg>
