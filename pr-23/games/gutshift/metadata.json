@@ -1,0 +1,22 @@
+{
+  "title": "Gutshift",
+  "section": "experiments",
+  "order": 10,
+  "device": "advance",
+  "rom": "gutshift.gba",
+  "cover": "cover.png",
+  "warning": "18+, gore and flashing lights",
+  "instructions": "instructions.html",
+  "theme": {
+    "paper": "#170f18",
+    "ink": "#fff0dd",
+    "accent": "#ffad65",
+    "trim": "#3c161b",
+    "border": "#a63a37",
+    "shade": "#100b10d4",
+    "toolbar": "#fff0dd",
+    "highlight": "#ffb683",
+    "button": "#ffb23c",
+    "button-ink": "#240e10"
+  }
+}

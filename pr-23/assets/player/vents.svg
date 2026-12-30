@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 175">
+  <defs>
+    <linearGradient id="slot" x2="1" y2="0">
+      <stop stop-color="#29232b"/>
+      <stop offset=".31" stop-color="#726867"/>
+      <stop offset=".8" stop-color="#aba498"/>
+      <stop offset="1" stop-color="#c5beb3"/>
+    </linearGradient>
+    <linearGradient id="edge" x2=".7" y2=".86">
+      <stop stop-color="#918782"/>
+      <stop offset=".8" stop-color="#f8f2e7"/>
+      <stop offset="1" stop-color="#bdb6af"/>
+    </linearGradient>
+    <g id="vent">
+      <rect x="2" y="2" width="21" height="170" rx="10" stroke="url(#edge)" stroke-width="3" fill="url(#slot)"/>
+    </g>
+    <g id="open">
+      <use href="#vent"/>
+      <rect x="5" y="13" width="12" height="122" rx="6" fill="#141218"/>
+      <path d="M5 132V20Q5 7 11 13V132Z" fill="#080609"/>
+    </g>
+  </defs>
+  <use href="#vent"/>
+  <use href="#open" x="55"/>
+  <use href="#open" x="110"/>
+  <use href="#open" x="165"/>
+  <use href="#open" x="220"/>
+  <use href="#open" x="275"/>
+</svg>

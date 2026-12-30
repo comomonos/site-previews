@@ -1,0 +1,22 @@
+{
+  "title": "Gravebell",
+  "section": "experiments",
+  "order": 20,
+  "device": "classic",
+  "rom": "gravebell.gb",
+  "cover": "cover.png",
+  "motion": "swing",
+  "instructions": "instructions.html",
+  "theme": {
+    "paper": "#15131d",
+    "ink": "#ffebcd",
+    "accent": "#ffa669",
+    "trim": "#302333",
+    "border": "#845151",
+    "shade": "#100d17cf",
+    "toolbar": "#ffebcd",
+    "highlight": "#ffb378",
+    "button": "#ffa669",
+    "button-ink": "#261321"
+  }
+}
