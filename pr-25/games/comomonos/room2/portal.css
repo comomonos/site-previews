@@ -1,0 +1,33 @@
+/* The desk with the old PC in the basement of the homepage. It opens Room 2.
+   Lengths are pixels of desk.png. desk-glow.png has a margin of 48 on every side. */
+/* The desk stands on the floor at the left wall. The racks hang above it and the chase runs in front of it. */
+.basement { position: relative; --switches: left bottom calc(126*var(--unit)); }
+.basement > .library { padding-bottom: calc(66*var(--unit)); position: relative; z-index: 1; pointer-events: none; }
+.basement > .library :is(a,button) { pointer-events: auto; }
+.basement > .runway { position: relative; z-index: 2; pointer-events: none; }
+.room2-desk { --u: var(--unit); position: absolute; z-index: 0; left: calc(6*var(--u)); bottom: calc(18*var(--u)); }
+@media (max-width: 1100px) { .basement > .library { padding-bottom: calc(112*var(--unit)); } }
+/* On a phone the desk needs the whole wall, so the boss stays out of sight. */
+@media (max-width: 680px) { .basement { --boss: left -100vw; } }
+@media (max-width: 420px) { .room2-desk { --u: calc((100vw - 8px)/192); left: 4px; } }
+.room2-desk a { position: relative; display: block; width: calc(192*var(--u)); height: calc(104*var(--u));
+  background: url(desk.png) 0 0 / 100% 100% no-repeat; image-rendering: pixelated; }
+.room2-desk a::before { content: ""; position: absolute; z-index: -1; inset: calc(-48*var(--u)); pointer-events: none;
+  background: url(desk-glow.png) 0 0 / 100% 100% no-repeat; }
+.room2-desk a.back { outline: none; }
+.room2-desk a:not(.back):focus-visible { outline: 3px solid #ffda51; outline-offset: 4px; }
+.room2-desk i { position: absolute; left: calc(61*var(--u)); top: calc(8*var(--u)); width: calc(70*var(--u));
+  height: calc(34*var(--u)); background: linear-gradient(#63e6c400,#63e6c40c 45%,#63e6c400) 0 0 / 100% 200%;
+  box-shadow: 0 0 calc(14*var(--u)) #46d8d04d; }
+.room2-desk b { position: absolute; left: calc(122*var(--u)); top: calc(13*var(--u)); width: calc(3*var(--u)); height: calc(5*var(--u)); background: #c8fff4; }
+.room2-desk .run b { left: calc(65*var(--u)); top: calc(20*var(--u)); }
+.room2-desk a:is(:hover,:focus-visible) i { background-color: #63e6c41f; }
+.room2-dark { position: fixed; inset: 0; z-index: 99; background: #000; opacity: 0; pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .room2-desk b { animation: room2-blink 1.06s steps(1) infinite; }
+  .room2-desk i { animation: room2-scan 5s steps(34) infinite; }
+  .room2-desk a::before { animation: room2-glow 3.1s steps(1) infinite; }
+}
+@keyframes room2-blink { 50% { opacity: 0; } }
+@keyframes room2-scan { to { background-position-y: -200%; } }
+@keyframes room2-glow { 0%, 100% { opacity: 1; } 34% { opacity: .86; } 38% { opacity: 1; } 71% { opacity: .92; } 74% { opacity: 1; } }

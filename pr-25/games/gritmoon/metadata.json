@@ -1,0 +1,29 @@
+{
+  "title": "Gritmoon",
+  "section": "games",
+  "order": 40,
+  "device": "color",
+  "rom": "gritmoon.gb",
+  "cover": "cover.png",
+  "itch": "https://comomonos.itch.io/gritmoon",
+  "color": "#ebc69e",
+  "motion": "hop",
+  "tint": "#f8d18b",
+  "instructions": "instructions.html",
+  "theme": {
+    "paper": "#f7e7a5",
+    "ink": "#312118",
+    "accent": "#6b4527",
+    "trim": "#cead6b",
+    "border": "#8c6339",
+    "shade": "#21130dcc",
+    "toolbar": "#f7e7a5",
+    "highlight": "#ffbf65"
+  },
+  "colorPalette": [
+    "ink",
+    "border",
+    "trim",
+    "paper"
+  ]
+}
