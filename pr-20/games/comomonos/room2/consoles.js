@@ -32,10 +32,10 @@ const mono = {
 };
 
 /* GitHub Pages renders the cards into the home page. A plain local server lists the folders instead. */
-export async function listExperiments() {
+export async function listGames() {
   const read = async url => new DOMParser().parseFromString(await (await fetch(url)).text(),'text/html');
   const home = await read('../../../'); // The homepage, also when a preview serves the site from a subfolder
-  const cards = [...home.querySelectorAll('#experiments .game[data-game]')];
+  const cards = [...home.querySelectorAll('#games .game[data-game], #experiments .game[data-game]')];
   if (cards.length) return cards.map(card => ({...JSON.parse(card.dataset.game), slug:card.dataset.slug}));
   const list = await read('/site-previews/pr-20/games/');
   const slugs = [...list.links].map(a => a.getAttribute('href')).filter(path => /^[a-z0-9-]+\/$/.test(path))
@@ -44,7 +44,7 @@ export async function listExperiments() {
     const response = await fetch('/site-previews/pr-20/games/' + slug + '/metadata.json');
     return response.ok ? {...await response.json(), slug} : null;
   }));
-  return games.filter(game => game?.section === 'experiments').sort((a,b) => (a.order ?? 1000) - (b.order ?? 1000));
+  return games.filter(game => ['games','experiments'].includes(game?.section)).sort((a,b) => (a.order ?? 1000) - (b.order ?? 1000));
 }
 
 let sprites;
@@ -172,6 +172,11 @@ export async function createConsole(game, index) {
 
   return {
     game, group, body, buttons, width, height, touch:device.touch, screen:device.screen,
+    thumbnail() {
+      const icon = crop(art);
+      icon.getContext('2d').drawImage(cover,sx,sy,sw,sh);
+      return icon;
+    },
     color, glow: average(cover),
     playable: !!game.rom,
     toLocal: (x, y, z = 0) => new THREE.Vector3(x-width/2,height-y,z),

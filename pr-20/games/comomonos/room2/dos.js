@@ -8,9 +8,32 @@ const screen = document.querySelector('#dos'), ctx = screen.getContext('2d');
 const lines = ['C:\\> comomonos'], queue = [];
 let scale = 1, last = performance.now(), finished, skipped = false, ready = false, font = false;
 
+// A direct visit upstairs starts outside at dusk. The PC on the homepage still boots from DOS.
+const title = location.hash === '#treehouse';
+const dusk = new Image(), logo = new Image();
+if (title) {
+  dusk.src = '/site-previews/pr-20/assets/heroes/dusk.png';
+  logo.src = '/site-previews/pr-20/assets/wordmark.png';
+}
+function drawTitle() {
+  const x = Math.floor(screen.width/2), y = Math.floor(screen.height/2);
+  ctx.imageSmoothingEnabled = false;
+  ctx.fillStyle = '#0c0c1d';
+  ctx.fillRect(0,0,screen.width,screen.height);
+  if (dusk.naturalWidth) ctx.drawImage(dusk,160,6,320,140,x-160,y-58,320,140);
+  if (logo.naturalWidth) ctx.drawImage(logo,x-99,y-105,198,33);
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#fff4d6';
+  ctx.font = '18.67px Jersey';
+  ctx.fillText('Small games for old machines.',x,y-63);
+  ctx.fillStyle = '#ffd84f';
+  ctx.fillText('Loading the treehouse' + '.'.repeat(calm.matches ? 3 : 1+Math.floor(performance.now()/300)%3),x,y+99);
+}
+
 function resize() {
   const ratio = devicePixelRatio || 1;
-  scale = Math.max(1,Math.round(Math.min(innerHeight/230,innerWidth/290)*ratio))/ratio;
+  const fit = Math.min(innerHeight/230,innerWidth/290)*ratio;
+  scale = Math.max(1,title ? Math.floor(fit) : Math.round(fit))/ratio;
   screen.width = Math.ceil(innerWidth/scale);
   screen.height = Math.ceil(innerHeight/scale);
   screen.style.width = screen.width*scale + 'px';
@@ -21,6 +44,7 @@ function draw() {
   ctx.fillStyle = PAPER;
   ctx.fillRect(0,0,screen.width,screen.height);
   if (!font) return;
+  if (title) return drawTitle();
   ctx.fillStyle = INK;
   ctx.font = '18.67px Jersey';
   const columns = Math.floor((screen.width-2*MARGIN)/CELL), rows = [];
@@ -79,12 +103,13 @@ function skip(event) {
 export const dos = {
   open: true,
   switchVideo: false,
-  print(text, wait = 130) { queue.push({text, wait}); },
+  print(text, wait = 130) { if (!title) queue.push({text, wait}); },
   /* A program line: the name, dots and the result */
   report(name, result) { this.print(name + ' ' + '.'.repeat(Math.max(2,17-name.length)) + ' ' + result); },
   /* Resolves when everything is on the screen and the screen is gone. */
   finish() {
     ready = true;
+    if (title) last = performance.now();
     return dos.open ? new Promise(done => { finished = done; }) : Promise.resolve();
   },
   close

@@ -106,13 +106,13 @@ export async function createRoom(count, scale) {
   add(fridge.group,252,49,-z1+19);
   block(252,-z1+19,54,38);
   shine('#ff2a48',2.2,150,250,62,-z1+58);
-  let anger = 0, calm = 0;
+  let anger = 0, cooldown = 0;
   updates.push((time, dt, courier) => {
     // The boss follows the courier with its eyes. Now and then it hits the glass when somebody comes close.
     const near = Math.hypot(courier.x-252,courier.z+z1-19) < 118;
-    calm = near ? calm : Math.max(0,calm-dt);
-    if (near && calm === 0) {
-      calm = 14;
+    cooldown = near ? cooldown : Math.max(0,cooldown-dt);
+    if (near && cooldown === 0) {
+      cooldown = 14;
       anger = 1;
       room.bang();
     }
@@ -160,7 +160,7 @@ export async function createRoom(count, scale) {
     shine('#7ae8d8',5.2,300,x,128,-12,i ? 'loose' : 'mains',{power:11,radius:207});
     const glow = addHalo('#3fb8b4',72,x,137,-6);
     lamps.push(on => {
-      const weak = i && now % 9 > 8.2 && Math.floor(now*20) % 3 !== 0;
+      const weak = !calm.matches && i && now % 9 > 8.2 && Math.floor(now*20) % 3 !== 0;
       if (i) flicker.value = !on ? 0 : weak ? .25 : 1;
       for (const shell of [lab3d,cellar]) if (shell) shell[i ? 'loose' : 'steady'].visible = on && !weak;
       tube.base.set(!on ? '#2a4a50' : weak ? '#3f7f7c' : '#c8fff4');
@@ -343,6 +343,7 @@ export async function createRoom(count, scale) {
     add(box(width,12,24,[plinthSide,plinthSide,plinthTop,plinthSide,plinthSide,plinthSide]),x,6,z,turn);
     stands.push({x,z,turn,width});
     block(x,z,turn ? 26 : width,turn ? width : 26);
+    return 12;
   }
   /* Fixed cameras. Each one covers `area` [x0, z0, x1, z1] and leans towards the courier. The angles alternate between
      high and low, as in the adventures of the time, so that a cut is always visible. */
@@ -360,7 +361,8 @@ export async function createRoom(count, scale) {
   const room = {
     crab:crab.mesh.position, gopher:gopher.mesh.position,
     scene, colliders, shots, tint, shadow, bang() {}, scurry() {}, ladder, table, flask, desk, slot, plinth, wallGlow,
-    bounds: {x:x1, z:z1, height:HEIGHT},
+    bounds: {x:x1, z:z1, back:-z1, height:HEIGHT},
+    entrance:new THREE.Vector3(0,0,z1-150), facing:Math.PI,
     /* Call this once, after the consoles are in place. */
     bake() { bakeLight(scene,lights,ambient); },
     setStyle(psx) {

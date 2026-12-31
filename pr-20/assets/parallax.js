@@ -5,7 +5,7 @@
 
   const hero = scene.parentElement;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const layers = scene.querySelectorAll('[data-depth]');
+  const layers = hero.querySelectorAll('[data-depth]');   // the balloon moves with the courier who says it
   // Travel in source pixels from the skyline to the foreground.
   const travel = [0, 7, 2, -5];
   let x = 0, y = 0, targetX = 0, targetY = 0, frame = 0;

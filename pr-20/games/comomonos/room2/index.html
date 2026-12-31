@@ -5,20 +5,85 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Room 2 · Comomonos</title>
 <link rel="icon" href="/site-previews/pr-20/assets/monkey.svg">
-<link rel="stylesheet" href="room2.css">
-<script type="importmap">{"imports": {"three": "./three/three.webgpu.js"}}</script>
+<link rel="stylesheet" href="room2.css?v=11">
+<!-- The two floors share modules. Give every importer the same revision, including on a return visit. -->
+<script type="importmap">
+{
+  "imports": {
+    "three": "./three/three.webgpu.js",
+    "./cabin-art.js": "./cabin-art.js?v=11",
+    "./cabin.js": "./cabin.js?v=11",
+    "./canopy.js": "./canopy.js?v=11",
+    "./crew.js": "./crew.js?v=11",
+    "./cellar.js": "./cellar.js?v=11",
+    "./computer.js": "./computer.js?v=11",
+    "./consoles.js": "./consoles.js?v=11",
+    "./courier.js": "./courier.js?v=11",
+    "./desk.js": "./desk.js?v=11",
+    "./disk.js": "./disk.js?v=11",
+    "./dos.js": "./dos.js?v=11",
+    "./input.js": "./input.js?v=11",
+    "./lab.js": "./lab.js?v=11",
+    "./letters.js": "./letters.js?v=11",
+    "./library.js": "./library.js?v=11",
+    "./lines.js": "./lines.js?v=11",
+    "./main.js": "./main.js?v=11",
+    "./pixels.js": "./pixels.js?v=11",
+    "./retro.js": "./retro.js?v=11",
+    "./room.js": "./room.js?v=11",
+    "./shell.js": "./shell.js?v=11",
+    "./sound.js": "./sound.js?v=11",
+    "./speech.js": "./speech.js?v=11",
+    "./terminal.js": "./terminal.js?v=11",
+    "./treehouse.js": "./treehouse.js?v=11",
+    "./troop.js": "./troop.js?v=11",
+    "./watch.js": "./watch.js?v=11",
+    "./workshop.js": "./workshop.js?v=11"
+  }
+}
+</script>
 </head>
 <body>
 <canvas id="view" aria-hidden="true"></canvas>
 <a id="back" href="/site-previews/pr-20/#experiments" aria-label="Back to the website"><svg aria-hidden="true"><use href="/site-previews/pr-20/assets/icons.svg#back"/></svg></a>
+<nav id="shortcuts" aria-label="Explore">
+  <button id="floor" title="Change floor (L)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M7 1h2v2h2v2h2v2h-3V6H9v9H7V6H6v1H3V5h2V3h2Z"/></svg><span>Treehouse</span></button>
+  <button id="games" title="Games (G)" aria-haspopup="dialog"><svg aria-hidden="true"><use href="/site-previews/pr-20/assets/icons.svg#gamepad"/></svg>Games</button>
+</nav>
+<dialog id="library" aria-labelledby="library-title">
+  <header>
+    <img src="/site-previews/pr-20/assets/wordmark.png" width="132" height="22" alt="Comomonos">
+    <h1 id="library-title">Game select</h1>
+    <button aria-label="Close game list">×</button>
+  </header>
+  <div class="shelves">
+    <section><h2>Treehouse</h2></section>
+    <section><h2>Room 2</h2></section>
+  </div>
+</dialog>
 <nav id="things" aria-label="Room 2"></nav>
 <p id="caption" aria-live="polite"></p>
 <p id="terminal" aria-live="polite"></p>
 <textarea id="keys" tabindex="-1" aria-label="Keyboard of the PC" autocapitalize="none" autocomplete="off" autocorrect="off" spellcheck="false"></textarea>
 <canvas id="dos" aria-hidden="true"></canvas>
 <p id="status" role="status"></p>
-<script type="module" src="dos.js"></script>
-<script type="module" src="main.js"></script>
-<noscript><a href="/site-previews/pr-20/#experiments">Experiments</a></noscript>
+<script type="module">
+// Catch module loading and linking errors too. They happen before the room can start.
+let dos;
+try {
+  ({dos} = await import('./dos.js'));
+  const {start} = await import('./main.js');
+  await start(dos);
+} catch (error) {
+  console.error(error);
+  if (dos?.open) dos.close();
+  else document.querySelector('#dos')?.remove();
+  document.querySelector('#shortcuts').hidden = true;
+  const status = document.querySelector('#status');
+  status.innerHTML = 'Could not open the room. <button>Try again</button> <a href="/site-previews/pr-20/#games">Browse all games</a>';
+  status.querySelector('button').onclick = () => location.reload();
+}
+</script>
+<noscript><style>#view, #dos, #back, #shortcuts:not([hidden]) { display:none } a { color:inherit }</style><a href="/site-previews/pr-20/#games">Browse all games</a></noscript>
 </body>
 </html>

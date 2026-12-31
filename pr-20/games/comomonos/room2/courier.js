@@ -228,6 +228,13 @@ export async function createCourier() {
   }
 
   let phase = 0, frame = -1, scare = 0, fidget = 0, idle = 0, foot = 0;
+  const kickDuration = .23;
+  let kicking = 0, boot = 0;
+  function kick() {
+    // Extend the boot that's swinging forward on the next pose.
+    boot = Math.floor(((phase+.08)%1)*2);
+    kicking = kickDuration;
+  }
   let headTurn = 0, headTilt = 0;
   const local = new THREE.Vector3();
   /* mode: 'idle', 'walk', 'climb' or 'use'. `target` is a point to look at, or null.
@@ -236,6 +243,7 @@ export async function createCourier() {
     phase = mode === 'walk' || mode === 'climb' ? (phase + dt*(mode === 'walk' ? 1.55 : 1.1)) % 1 : 0;
     idle = mode === 'idle' ? idle+dt : 0;
     scare = Math.max(0,scare-dt);
+    kicking = Math.max(0,kicking-dt);
     const next = Math.floor(time*(pc.value ? 9 : 15));
     if (next === frame) return false;
     frame = next;
@@ -269,6 +277,11 @@ export async function createCourier() {
       else if (fidget === 1 && i === 0) { a = [-.75,.5,-.2]; b = -1.5; }
       else if (fidget === 3 && i === 1) { a = [-2.5,0,-.1+(frame % 4 < 2 ? .14 : 0)]; b = -1.1; }
       if (scare > .25) { a = [-2.6,0,side*.5]; b = -.3; }
+      if (kicking && i === boot && (mode === 'walk' || mode === 'idle')) {
+        const flick = Math.sin(Math.PI*kicking/kickDuration);
+        c += (-.92-c)*flick*.8;
+        d *= 1-flick*.94;
+      }
       upper.rotation.set(...a);
       lower.rotation.x = b;
       thighs[i].upper.rotation.x = c;
@@ -287,5 +300,5 @@ export async function createCourier() {
     foot = half;
     return true;
   }
-  return {model, material, animate, startle() { scare = .8; }};
+  return {model, material, animate, kick, startle() { scare = .8; }};
 }

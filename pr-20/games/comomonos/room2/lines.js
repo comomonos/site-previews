@@ -5,6 +5,10 @@ export const lines = {
   arrive: [courier('arrive',"Room 2. They said it isn't finished.", 3, "It looks finished to me.")],
   // Game folder names. New games share the last remark until they get their own.
   consoles: {
+    comomonos: [courier('small-tree',"That's me on the screen. Do I get paid twice?")],
+    grimfish: [courier('hook',"I used to deliver bait. It kept escaping.")],
+    'grimgate-dx': [courier('gate',"Whatever comes through that gate can sign for this.")],
+    gritmoon: [courier('moon-rate',"The moon's outside my delivery zone. Just.")],
     gutshift: [courier('console-gutshift',"Gutshift. A car, a highway and a lot of mutants.", 4.3, "My round has fewer mutants. So far.")],
     catmouflage: [courier('console-catmouflage',"A cat that turns into furniture.", 2.3, "Most cats only ruin it.")],
     'chop-chop-mf': [courier('console-chop-chop-mf',"Chop Chop MF! I asked what MF stands for.", 4.15, "Everybody went back to work.")],
@@ -43,7 +47,43 @@ export const lines = {
     courier('idle-2',"It hums. I hum back."),
     courier('idle-3',"I deliver bananas. I don't test games. Officially.")
   ],
-  // Pick a conversation while watching the camera. Keep the replies in order.
+  // Freight deck. The first speaker also identifies a scene for an in-person visit.
+  workshop: [
+    [
+      {clip:'squeak-1',who:'samu',text:"Who oiled the duck?",cue:'wrench'},
+      {clip:'squeak-2',who:'dago',text:"Me. That squeak was driving me nuts."},
+      {clip:'squeak-3',who:'samu',text:"That was our fire alarm.",view:'duck'}
+    ],
+    [
+      {clip:'cover-1',who:'dago',text:"Everybody hold still.",view:'group'},
+      {clip:'cover-2',who:'lobo',text:"My eyes were closed!",cue:'shutter'},
+      {clip:'cover-3',who:'dago',text:"Too late. That's the box art."}
+    ],
+    [
+      {clip:'freezer-1',who:'lobo',text:"How do I get past this fridge?",cue:'buttons'},
+      {clip:'freezer-2',who:'samu',text:"Hit defrost."},
+      {clip:'freezer-3',who:'lobo',text:"Great. Now I've got two more thawing out.",view:'boss',cue:'knockout'}
+    ],
+    [
+      {clip:'north-1',who:'kartones',text:"Which way is north?",cue:'unfold'},
+      {clip:'north-2',who:'dago',text:"You drew the map!"},
+      {clip:'north-3',who:'kartones',text:"Yes, but I drew it downstairs.",view:'paper'}
+    ],
+    [
+      {clip:'jump-1',who:'lobo',text:"The jump button's stuck!",cue:'buttons'},
+      {clip:'jump-2',who:'samu',text:"How high are you?"},
+      {clip:'jump-3',who:'lobo',text:"I can see the top of our tree."}
+    ],
+    [
+      {clip:'post-1',who:'dago',text:"Is that a stamp on the airship?"},
+      {clip:'post-2',who:'kartones',text:"We're mailing it to the next valley."},
+      {clip:'post-3',who:'dago',text:"Why?"},
+      {clip:'post-4',who:'kartones',text:"Cheaper than fuel."}
+    ]
+  ],
+  deckHatch: [courier('basement-mail',"Downstairs gets its mail by gravity.")],
+  deckIdle: [courier('overtime',"I'm charging them for the climb back down.")],
+  // Only heard through the security monitor.
   upstairs: [
     [
       {clip:'watch-1-samu', who:'samu', text:"Did that camera just move?"},

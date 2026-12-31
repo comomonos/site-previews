@@ -57,9 +57,11 @@ nav a { padding-block: 10px; }
    at 65% as the sides are cropped. */
 .hero {
   --pixel-size: 3px;
+  --scene-left: calc(65% - 312 * var(--pixel-size));
   position: relative;
   isolation: isolate;
   overflow: hidden;
+  overflow: clip;   /* also for scripts and screen readers that scroll to the balloon */
   display: grid;
   align-items: center;
   min-height: clamp(444px, 33vw, 480px);
@@ -72,7 +74,7 @@ nav a { padding-block: 10px; }
   pointer-events: none;
   width: calc(480 * var(--pixel-size));
   height: calc(160 * var(--pixel-size));
-  left: calc(65% - 312 * var(--pixel-size));
+  left: var(--scene-left);
   top: calc(50% - 80 * var(--pixel-size));
   overflow: hidden;
 }
@@ -85,6 +87,40 @@ nav a { padding-block: 10px; }
   width: calc(496 * var(--pixel-size));
   height: calc(176 * var(--pixel-size));
 }
+/* The courier on the stairs of the picture talks. The link is a point over the courier's head, and the balloon stands on it. */
+.invite {
+  position: absolute;
+  z-index: 1;
+  left: calc(var(--scene-left) + 316 * var(--pixel-size));
+  top: calc(50% + 19 * var(--pixel-size));
+  --p: var(--pixel-size);
+  --lean: calc(9 * var(--p));   /* the part of the balloon to the right of its tip */
+  color: var(--cream);
+  /* an edge of one pixel around the balloon */
+  filter: drop-shadow(var(--p) 0 currentColor) drop-shadow(calc(-1 * var(--p)) 0 currentColor) drop-shadow(0 var(--p) currentColor) drop-shadow(0 calc(-1 * var(--p)) currentColor);
+}
+.invite span {
+  position: absolute;
+  right: calc(-1 * var(--lean));
+  bottom: 0;
+  padding: 7px 18px calc(9px + 4 * var(--pixel-size));
+  background: #0c0b21;
+  /* square corners and a tip in steps, on the pixel grid of the picture */
+  --low: calc(100% - 4 * var(--p));
+  --tip: calc(100% - var(--lean));
+  clip-path: polygon(0 var(--p), var(--p) var(--p), var(--p) 0, calc(100% - var(--p)) 0, calc(100% - var(--p)) var(--p), 100% var(--p),
+    100% calc(var(--low) - var(--p)), calc(100% - var(--p)) calc(var(--low) - var(--p)), calc(100% - var(--p)) var(--low),
+    calc(var(--tip) + 3 * var(--p)) var(--low), calc(var(--tip) + 3 * var(--p)) calc(var(--low) + var(--p)),
+    calc(var(--tip) + 2 * var(--p)) calc(var(--low) + var(--p)), calc(var(--tip) + 2 * var(--p)) calc(var(--low) + 2 * var(--p)),
+    calc(var(--tip) + var(--p)) calc(var(--low) + 2 * var(--p)), calc(var(--tip) + var(--p)) 100%, var(--tip) 100%,
+    var(--tip) var(--low), var(--p) var(--low), var(--p) calc(var(--low) - var(--p)), 0 calc(var(--low) - var(--p)));
+  font: 400 clamp(1.75rem, 2.4vw, 2.5rem)/1.1 var(--pixel);
+  white-space: nowrap;
+}
+.invite:hover, .invite:focus-visible { color: var(--gold); }
+.invite:focus-visible { outline: 0; }
+.invite:focus-visible span { text-decoration: underline; }
+.invite:active span { transform: translateY(var(--pixel-size)); }
 .hero .wrap { padding-block: 2rem; }
 /* The wordmark is 66 pixels wide. Enlarge it in 66px steps. */
 .hero h1 { width: 594px; margin: 0 0 -7px -1%; }
@@ -94,7 +130,6 @@ nav a { padding-block: 10px; }
   letter-spacing: .01em;
   text-shadow: 0 3px #090922;
 }
-.actions { display: flex; gap: 18px; margin-top: clamp(24px, 2.4vw, 38px); }
 .button {
   --face: var(--gold);
   --edge: #d07b24;
@@ -111,27 +146,9 @@ nav a { padding-block: 10px; }
   color: #22162b;
   font-size: 1.625rem;
 }
-.button svg { width: 19px; height: 19px; }
 .button:hover, .button:focus-visible { color: #140c19; --face: #ffe881; }
 .button:focus-visible { --face: white; --rim: white; --edge: var(--gold); }
 .button:active { transform: translateY(3px); }
-.secondary {
-  position: relative;
-  --face: #716fa5;
-  --edge: #444271;
-  --rim: #928fbc;
-  color: var(--cream);
-}
-.secondary::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: 3px 3px 5px;
-  background: #1b193c;
-  clip-path: var(--corners);
-}
-.secondary:hover, .secondary:focus-visible { color: var(--gold); --rim: var(--gold); }
-.secondary svg { width: 16px; height: 16px; }
 
 /* Each room has a tiled wall behind fixed-size furniture. Keep the floor
    at the bottom no matter how many rows of machines fit in the room. */
@@ -404,6 +421,9 @@ footer div { justify-self: end; gap: 24px; }
   /* Deep links should arrive directly on their floor. */
   html:focus-within { scroll-behavior: smooth; }
   .brand img, .button { transition: transform .16s ease; }
+  .invite span { animation: beckon 2.4s steps(1) infinite; }
+  .invite:hover span, .invite:focus-visible span { animation-duration: .5s; }
+  @keyframes beckon { 0%, 100% { translate: 0 0; } 50% { translate: 0 calc(-1 * var(--pixel-size)); } }
   /* Two sprite pixels land on whole CSS pixels at every gallery scale.
      Move the case and cover together, leaving the link's hit area still. */
   .machine.pc      { --motion: settle .28s; }
@@ -471,8 +491,7 @@ footer div { justify-self: end; gap: 24px; }
   .hero { --pixel-size: 4px; min-height: 592px; }
 }
 @media (min-width: 1921px) {
-  .hero { background: #0c0b21; }
-  .panorama { left: calc(50% - 960px); }
+  .hero { --scene-left: calc(50% - 960px); background: #0c0b21; }
   .panorama::before, .panorama::after {
     content: "";
     position: absolute;
@@ -503,10 +522,11 @@ footer div { justify-self: end; gap: 24px; }
   .games { --gap: 24px; }
   .game { min-width: 33.333%; }
   .button { font-size: 1.375rem; gap: 8px; padding-inline: 16px; }
-  .actions { gap: 12px; }
 }
 @media (max-width: 960px) {
   .hero { --pixel-size: 2px; min-height: 320px; }
+  .invite { --lean: 36px; }
+  .invite span { padding-inline: 14px; font-size: 1.5rem; }
 }
 @media (max-width: 860px) { .hero h1 { width: 330px; } }
 @media (max-width: 800px) { .hero p { font-size: 1.5rem; } }
@@ -518,7 +538,6 @@ footer div { justify-self: end; gap: 24px; }
   .social { display: none; }
   .hero h1 { margin-bottom: 0; }
   .button { padding-inline: 13px; font-size: 1.25rem; min-height: 48px; }
-  .actions { gap: 9px; }
   .games { --gap: 16px; }
   .section-head h2 { font-size: 2.5rem; gap: 12px; }
   .section-head h2 svg { width: 34px; }
@@ -531,11 +550,12 @@ footer div { justify-self: end; gap: 24px; }
 @media (max-width: 740px) { .hero h1 { width: 264px; } }
 @media (max-width: 690px) { .hero p { font-size: 1.4rem; } }
 @media (max-width: 630px) {
-  .hero { text-align: center; padding-bottom: 320px; }
+  /* On a phone the courier is close to the left side, so the balloon starts 12 pixels from it. */
+  .invite { top: auto; bottom: 122px; --lean: max(18px, 162px - max(50vw - 706px, 100vw - 960px) - 632px); }
+  .hero { --scene-left: max(calc(50% - 706px), calc(100% - 960px)); text-align: center; padding-bottom: 320px; }
   .panorama {
     top: auto;
     bottom: 0;
-    left: max(calc(50% - 706px), calc(100% - 960px));
   }
   /* The last 16 rows of the title sky dither into the moving scene. */
   .hero::after {
@@ -551,7 +571,6 @@ footer div { justify-self: end; gap: 24px; }
   .hero .wrap { padding: 34px 0 12px; }
   .hero h1 { width: 396px; margin-inline: auto; }
   .hero p { font-size: clamp(1.5rem, 6vw, 1.875rem); }
-  .actions { justify-content: center; margin-top: 20px; gap: 12px; }
   .button { min-height: 48px; }
   .section-head h2 { font-size: 2.25rem; gap: 10px; }
   .section-head { margin-bottom: 48px; }
@@ -584,8 +603,6 @@ footer div { justify-self: end; gap: 24px; }
   .hero h1 { width: min(264px, 100%); }
   .button, .more { font-size: 1.125rem; }
   .button { padding-inline: 10px; gap: 5px; }
-  .button svg { width: 15px; }
-  .actions { gap: 8px; }
   .section-head h2 { font-size: 2rem; }
   footer p { font-size: 1.375rem; }
 }
@@ -604,5 +621,5 @@ footer div { justify-self: end; gap: 24px; }
     justify-content: center;
   }
   footer { padding-block: 16px; }
-  .button, nav a, .brand, footer a, .more { touch-action: manipulation; }
+  .button, .invite, nav a, .brand, footer a, .more { touch-action: manipulation; }
 }

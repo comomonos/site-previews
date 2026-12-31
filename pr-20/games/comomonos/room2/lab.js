@@ -144,7 +144,7 @@ function tubes() {
   });
 }
 
-function pedestals(lab, stands) {
+export function pedestals(lab, stands) {
   const grille = paint(96,16,(rect,bolt) => {
     rect('#161426',0,0,96,16);
     rect('#595065',0,0,96,2);

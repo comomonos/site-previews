@@ -312,7 +312,7 @@ function monitor(frame, density, area, power) {
   return vec4(mix(body,picture,smoothstep(-.65,.65,edge.mul(density))),1);
 }
 
-export function createPicture(renderer, scene, camera, speech) {
+export function createPicture(renderer, camera, speech) {
   // Light and dither the native-sized frame before the tube draws it at display resolution.
   const frame = new THREE.RenderTarget(1,1,{type:renderer.getOutputBufferType()});
   const raster = new THREE.RenderTarget(1,1,{depthBuffer:false});
@@ -360,7 +360,7 @@ export function createPicture(renderer, scene, camera, speech) {
       power.value = strength;
       density.value = renderer.domElement.height*y/(grid.value.y*2);
     },
-    render() {
+    render(scene) {
       renderer.setRenderTarget(frame);
       renderer.render(scene,camera);
       renderer.setRenderTarget(display ? raster : null);

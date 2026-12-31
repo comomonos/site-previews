@@ -13,11 +13,35 @@ const ramp = color => COURIER.map((_,row) => {
 });
 const RAMPS = Object.fromEntries(Object.entries(TROOP).map(([who,color]) => [who,ramp(color)]));
 
+// Each room keeps a separate shuffled set. Interrupting a conversation discards
+// its remaining replies, so returning never starts in the middle of a joke.
+export function createChatter(scenes) {
+  let remaining, previous, delay;
+  function reset(wait) {
+    remaining = [...scenes];
+    delay = wait;
+  }
+  function heard(scene) {
+    previous = scene;
+    remaining = remaining.filter(other => other !== scene);
+    delay = 8+Math.random()*6;
+  }
+  function next(dt) {
+    delay -= dt;
+    if (delay > 0 || !remaining.length) return;
+    const choices = remaining.filter(scene => scene !== previous);
+    const scene = choices[Math.floor(Math.random()*choices.length)] || remaining[0];
+    heard(scene);
+    return scene;
+  }
+  return {reset,heard,next};
+}
+
 /* Draw on the room grid or directly on the security monitor. Only upload when a line changes or reflows. */
 export function createSpeech(announce, sound) {
   const page = texture(canvas(320,320));
   page.flipY = false; // Screen coordinates start at the top, like the lettering canvas.
-  let columns, rows, topMargin, monitor;
+  let columns, rows, topMargin, monitor, nearby, ambient, partner;
   let queue = [], line = null, voice, age = 0;
 
   function draw() {
@@ -56,10 +80,10 @@ export function createSpeech(announce, sound) {
       ctx.fillRect(x,y,1,1);
     });
   }
-  function show({text, who = 'courier', at, rest}) {
+  function show({text, who = 'courier', at, rest, cue, view = who}) {
     age = 0;
     const name = who[0].toUpperCase() + who.slice(1), above = who in RAMPS;
-    line = {text:above ? `<${name}> ${text}` : text, who, at, rest, talk:text.length*.045, end:1.3+text.length*.062};
+    line = {text:above ? `<${name}> ${text}` : text, who, view, cue, at, rest, talk:text.length*.045, end:1.3+text.length*.062};
     announce(above ? name + ': ' + text : text);
     draw();
   }
@@ -67,7 +91,9 @@ export function createSpeech(announce, sound) {
     voice?.stop();
     const next = queue.shift();
     if (next) {
-      voice = sound.voice(next.clip,next.who in TROOP);
+      partner = queue[0]?.who || line?.who;
+      if (next.cue) sound.play(next.cue);
+      voice = sound.voice(next.clip,!nearby && next.who in TROOP,ambient);
       show(next);
     } else {
       voice = line = null;
@@ -82,8 +108,22 @@ export function createSpeech(announce, sound) {
     get talking() {
       return line?.who === 'courier' && (voice?.duration ? voice.elapsed < voice.duration : age < line.talk);
     },
+    get mouth() { return voice?.voiced ?? (age < line?.talk && age*9%2 < 1); },
+    // The effect and the gesture both start with the first card, even on mute.
+    get cue() { return line?.cue; },
+    get age() { return age; },
     get speaker() { return line?.who; },
-    play(list, screen) { monitor = screen; queue = [...list]; advance(); },
+    get view() { return nearby ? line?.view : null; },
+    get ambient() { return ambient && !!line; },
+    get partner() { return this.ambient ? partner : null; },
+    locate(side, distance) { if (this.ambient) voice?.locate(side,distance); },
+    play(list, {screen, closeUp = false, background = false} = {}) {
+      monitor = screen;
+      ambient = background;
+      nearby = closeUp || ambient;
+      queue = [...list];
+      advance();
+    },
     stop() {
       queue = [];
       if (line) advance();
@@ -103,7 +143,7 @@ export function createSpeech(announce, sound) {
         const end = line.rest ? line.at : voice.duration+.45;
         if (voice.elapsed < end) return;
       } else if (age < line.end) return;
-      if (line.rest) show({text:line.rest, who:line.who});
+      if (line.rest) show({text:line.rest, who:line.who, view:line.view});
       else advance();
     }
   };
